@@ -92,7 +92,7 @@ def write_outputs(run_dir, agg, labels, baseline):
              r"Configuration & Overhead (\%) & Read mean & Read p95 & Mixed read & Mixed write & Mixed ops & Reps \\",
              r"\midrule"]
     for cfg, v in agg.items():
-        lines.append(f"{labels.get(cfg, cfg)} & {fmt(v['overhead_pct'], 0)} & {fmt(v['read_mean'])} & "
+        lines.append(f"{labels.get(cfg, cfg)} & {v['overhead_pct'][0]:.1f} & {fmt(v['read_mean'])} & "
                      f"{fmt(v['read_p95'])} & {fmt(v['mixed_read_mean'])} & {fmt(v['mixed_write_mean'])} & "
                      f"{v['mixed_ops'][0]:.0f} & {v['n_reps']} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -155,9 +155,11 @@ def failure_table(run_dir, labels):
         for down in sorted(pooled):
             d = pooled[down]
             n = len(d["mean"])
-            mean = sum(x for x in d["mean"] if x == x) / max(1, sum(1 for x in d["mean"] if x == x))
-            out.append(f"{labels.get(cfg, cfg)} & {down} ({d['drives']} drives) & {d['bad']} / {d['ok'] + d['bad']} & "
-                       f"{mean:.1f} & {sum(d['rec']) / n:.0f} \\\\")
+            good = [x for x in d["mean"] if x == x]
+            mean = f"{sum(good) / len(good):.1f}" if good else "--"
+            unit = "drive" if d["drives"] == 1 else "drives"
+            out.append(f"{labels.get(cfg, cfg)} & {down} ({d['drives']} {unit}) & {d['bad']} / {d['ok'] + d['bad']} & "
+                       f"{mean} & {sum(d['rec']) / n:.0f} \\\\")
     if not out:
         return
     lines = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",

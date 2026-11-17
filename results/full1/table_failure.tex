@@ -1,0 +1,24 @@
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Configuration & Nodes down & Failed / total reads & Mean latency (ms) & Recovery (s) \\
+\midrule
+EC 4+2 & 0 (0 drives) & 0 / 40 & 12.0 & 0 \\
+EC 4+2 & 1 (2 drives) & 0 / 40 & 2243.5 & 3 \\
+EC 4+2 & 2 (4 drives) & 40 / 40 & -- & 15 \\
+EC 5+2 & 0 (0 drives) & 0 / 40 & 12.0 & 0 \\
+EC 5+2 & 1 (1 drive) & 0 / 40 & 3517.4 & 3 \\
+EC 5+2 & 2 (2 drives) & 0 / 40 & 3018.5 & 3 \\
+EC 6+4 (10 drives) & 0 (0 drives) & 0 / 40 & 11.3 & 0 \\
+EC 6+4 (10 drives) & 1 (2 drives) & 0 / 40 & 2924.6 & 2 \\
+EC 6+4 (10 drives) & 2 (4 drives) & 0 / 40 & 2710.5 & 3 \\
+EC 7+3 (10 drives) & 0 (0 drives) & 0 / 40 & 11.2 & 0 \\
+EC 7+3 (10 drives) & 1 (2 drives) & 0 / 40 & 2323.9 & 3 \\
+EC 7+3 (10 drives) & 2 (4 drives) & 40 / 40 & -- & 7 \\
+EC 8+2 (10 drives) & 0 (0 drives) & 0 / 40 & 12.6 & 0 \\
+EC 8+2 (10 drives) & 1 (2 drives) & 0 / 40 & 3170.7 & 3 \\
+EC 8+2 (10 drives) & 2 (4 drives) & 40 / 40 & -- & 3 \\
+Replication x3 (client-side) & 0 (0 drives) & 0 / 40 & 7.6 & 0 \\
+Replication x3 (client-side) & 1 (1 drive) & 0 / 40 & 8.0 & 0 \\
+Replication x3 (client-side) & 2 (2 drives) & 0 / 40 & 7.8 & 1 \\
+\bottomrule
+\end{tabular}

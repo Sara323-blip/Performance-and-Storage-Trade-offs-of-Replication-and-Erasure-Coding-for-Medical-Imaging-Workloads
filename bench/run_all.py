@@ -157,6 +157,7 @@ def main():
     ap.add_argument("--failure", action="store_true", help="also run the node-failure test")
     ap.add_argument("--quick", action="store_true", help="short workloads, for checking that the setup works")
     ap.add_argument("--keep-data", action="store_true")
+    ap.add_argument("--only-rep", type=int, help="run just this repetition number (to repeat an anomalous run)")
     ap.add_argument("--run-id", default=time.strftime("%Y%m%d-%H%M%S"))
     ap.add_argument("--image", help="override the MinIO image in configs.json (smoke tests only; recorded in run.json)")
     args = ap.parse_args()
@@ -181,7 +182,7 @@ def main():
         json.dump({"image": settings["image"], "versions": versions, "configs": args.configs, "reps": args.reps,
                    "quick": args.quick, "settings": settings}, f, indent=1)
     for name in args.configs:
-        for rep in range(1, args.reps + 1):
+        for rep in ([args.only_rep] if args.only_rep else range(1, args.reps + 1)):
             print(f"=== {name} repetition {rep}/{args.reps} ===", flush=True)
             run_one(name, settings["configs"][name], settings, rep, run_dir, args)
     print(f"done. Next: python -m bench.aggregate results/{args.run_id}")

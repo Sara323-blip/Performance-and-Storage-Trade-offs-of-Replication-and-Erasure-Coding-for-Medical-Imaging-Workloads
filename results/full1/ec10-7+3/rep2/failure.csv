@@ -1,0 +1,4 @@
+nodes_down,drives_down,reads_ok,reads_failed,mean_ms,p95_ms,recovery_sec
+0,0,20,0,11.11558205448091,15.555512043647468,0.0
+1,2,20,0,2702.6942716998747,10014.95447504567,2.6
+2,4,0,20,nan,nan,11.6

@@ -51,3 +51,13 @@ Configurations (`configs.json`): `ec-4+2` (6 drives), `ec-5+2` (7 drives), `ec10
   `--quick` run is the first thing to try. Data directories are created by Docker and may need `sudo` to delete on Linux.
 
 - `mc` must be the real MinIO client (`brew install minio/stable/mc`); `bench.run_all` checks that `mc --version` runs before starting.
+
+## Results of the run reported in the paper
+
+`results/full1/` holds the raw per-operation CSV/JSON files of the run (6 configurations x 5 repetitions; failure test
+on repetitions 1-2) and the generated `summary.csv`, `table_x.tex`, `table_layout.tex`, `table_failure.tex`,
+`numbers.tex` and figures. Two repetitions looked unhealthy at upload time (EC 4+2 repetition 1: 33 of 200 reads failed
+and 39.4 % overhead; EC 7+3 repetition 3: 50.6 % instead of 43.8 % overhead). Both were repeated
+(`bench.run_all --only-rep`); the original data are in `results/excluded_reps/` and
+`results/full1/summary_incl_excluded_reps.csv` shows the summary with them included (same pattern of
+non-overlapping intervals). MinIO image: `RELEASE.2025-09-07T16-13-09Z`, pinned by digest in `configs.json`.
