@@ -174,5 +174,27 @@ class Aggregate(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(base, "summary.csv")))
 
 
+class LayoutAndFailureTables(unittest.TestCase):
+    def test_tables(self):
+        with tempfile.TemporaryDirectory() as base:
+            d = os.path.join(base, "ec-4+2", "rep1")
+            os.makedirs(d)
+            with open(os.path.join(d, "layout.json"), "w") as f:
+                json.dump({"layout": {"online_drives": 6, "sets": 1, "drives_per_set": 6, "standard_parity": 2}}, f)
+            with open(os.path.join(d, "failure.csv"), "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["nodes_down", "drives_down", "reads_ok", "reads_failed", "mean_ms", "p95_ms", "recovery_sec"])
+                w.writerow([0, 0, 100, 0, 9.0, 12.0, 0.0])
+                w.writerow([1, 2, 100, 0, 11.0, 15.0, 20.0])
+                w.writerow([2, 4, 0, 100, float("nan"), float("nan"), 25.0])
+            aggregate.layout_table(base, {"ec-4+2": "EC 4+2"})
+            aggregate.failure_table(base, {"ec-4+2": "EC 4+2"})
+            lay = open(os.path.join(base, "table_layout.tex")).read()
+            fail = open(os.path.join(base, "table_failure.tex")).read()
+            self.assertIn("EC 4+2 & 6 & 1 & 6 & 4+2", lay)
+            self.assertIn("2 (4 drives) & 100 / 100", fail)
+            self.assertIn("1 (2 drives) & 0 / 100 & 11.0 & 20", fail)
+
+
 if __name__ == "__main__":
     unittest.main()

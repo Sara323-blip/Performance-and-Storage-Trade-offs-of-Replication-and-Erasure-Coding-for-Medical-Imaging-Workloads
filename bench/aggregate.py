@@ -113,6 +113,60 @@ def write_outputs(run_dir, agg, labels, baseline):
         f.write("\n".join(macros) + "\n")
 
 
+def layout_table(run_dir, labels):
+    """Layout read back from each running cluster (first repetition), as a LaTeX table."""
+    rows = []
+    for cfg in sorted(os.listdir(run_dir)):
+        path = os.path.join(run_dir, cfg, "rep1", "layout.json")
+        if os.path.exists(path):
+            with open(path) as f:
+                lay = json.load(f)["layout"]
+            dps, par = lay["drives_per_set"], lay["standard_parity"]
+            rows.append(f"{labels.get(cfg, cfg)} & {lay['online_drives']} & {lay['sets']} & {dps} & "
+                        f"{dps - par}+{par} \\\\")
+    if not rows:
+        return
+    lines = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
+             r"Configuration & Drives online & Erasure sets & Drives per set & Data + parity \\", r"\midrule"]
+    lines += rows + [r"\bottomrule", r"\end{tabular}"]
+    with open(os.path.join(run_dir, "table_layout.tex"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def failure_table(run_dir, labels):
+    """Reads with 0/1/2 nodes stopped, pooled over repetitions."""
+    out = []
+    for cfg in sorted(os.listdir(run_dir)):
+        cdir = os.path.join(run_dir, cfg)
+        if not os.path.isdir(cdir):
+            continue
+        pooled = {}
+        for rep in sorted(os.listdir(cdir)):
+            path = os.path.join(cdir, rep, "failure.csv")
+            if not rep.startswith("rep") or not os.path.exists(path):
+                continue
+            for r in read_rows(path):
+                d = pooled.setdefault(int(r["nodes_down"]), {"drives": int(r["drives_down"]), "ok": 0, "bad": 0,
+                                                              "mean": [], "rec": []})
+                d["ok"] += int(r["reads_ok"])
+                d["bad"] += int(r["reads_failed"])
+                d["mean"].append(float(r["mean_ms"]))
+                d["rec"].append(float(r["recovery_sec"]))
+        for down in sorted(pooled):
+            d = pooled[down]
+            n = len(d["mean"])
+            mean = sum(x for x in d["mean"] if x == x) / max(1, sum(1 for x in d["mean"] if x == x))
+            out.append(f"{labels.get(cfg, cfg)} & {down} ({d['drives']} drives) & {d['bad']} / {d['ok'] + d['bad']} & "
+                       f"{mean:.1f} & {sum(d['rec']) / n:.0f} \\\\")
+    if not out:
+        return
+    lines = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",
+             r"Configuration & Nodes down & Failed / total reads & Mean latency (ms) & Recovery (s) \\", r"\midrule"]
+    lines += out + [r"\bottomrule", r"\end{tabular}"]
+    with open(os.path.join(run_dir, "table_failure.tex"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main():
     run_dir = sys.argv[1]
     settings = load_settings()
@@ -121,7 +175,9 @@ def main():
     if not agg:
         sys.exit("no complete repetitions found")
     write_outputs(run_dir, agg, labels, baseline="repl-3")
-    print(f"wrote summary.csv, table_x.tex, numbers.tex in {run_dir}")
+    layout_table(run_dir, labels)
+    failure_table(run_dir, labels)
+    print(f"wrote summary.csv, table_x.tex, numbers.tex, table_layout.tex, table_failure.tex in {run_dir}")
 
 
 if __name__ == "__main__":
