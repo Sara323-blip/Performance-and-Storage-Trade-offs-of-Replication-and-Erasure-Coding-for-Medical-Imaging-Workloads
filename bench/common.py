@@ -85,7 +85,7 @@ def make_client(endpoint, user, password):
         "s3", endpoint_url=endpoint, aws_access_key_id=user, aws_secret_access_key=password,
         region_name="us-east-1", use_ssl=False,
         config=Config(retries={"max_attempts": 1, "mode": "standard"}, max_pool_connections=16,
-                      connect_timeout=5, read_timeout=30, s3={"addressing_style": "path"}))
+                      connect_timeout=5, read_timeout=15, s3={"addressing_style": "path"}))
 
 
 class Store:

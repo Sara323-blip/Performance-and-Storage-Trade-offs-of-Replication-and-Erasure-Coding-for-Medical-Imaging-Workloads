@@ -21,20 +21,33 @@ from .workloads import mixed_workload, raw_bytes, read_workload, summarize_rows,
 
 
 def compose(cfg, settings, data_dir, project, *args):
-    env = dict(os.environ, MINIO_IMAGE=settings["image"], DATA_DIR=data_dir,
-               MINIO_ROOT_USER=settings["user"], MINIO_ROOT_PASSWORD=settings["password"], **cfg.get("env", {}))
+    env = compose_env(cfg, settings, data_dir)
     cmd = ["docker", "compose", "-f", os.path.join(ROOT, cfg["compose"]), "-p", project, *args]
     return subprocess.run(cmd, env=env, capture_output=True, text=True)
 
 
-def wait_ready(cfg, settings, timeout=240):
+def cluster_info(cfg, settings, data_dir=None, project=None):
+    """Layout of the running EC cluster, via host mc if it works, else the mc inside the container."""
+    if layout.host_mc_works():
+        return layout.mc_info(endpoints(cfg)[0], settings["user"], settings["password"])
+    prefix = ["docker", "compose", "-f", os.path.join(ROOT, cfg["compose"]), "-p", project, "exec", "-T", "minio1"]
+    return layout.mc_info(None, settings["user"], settings["password"], docker_exec=prefix,
+                          compose_env=compose_env(cfg, settings, data_dir))
+
+
+def compose_env(cfg, settings, data_dir):
+    return dict(os.environ, MINIO_IMAGE=settings["image"], DATA_DIR=data_dir,
+                MINIO_ROOT_USER=settings["user"], MINIO_ROOT_PASSWORD=settings["password"], **cfg.get("env", {}))
+
+
+def wait_ready(cfg, settings, data_dir=None, project=None, timeout=240):
     """Wait until every drive is online (EC) or every server answers (replication)."""
     t0 = time.time()
     last = None
     while time.time() - t0 < timeout:
         try:
             if cfg["type"] == "ec":
-                info = layout.read_layout(layout.mc_info(endpoints(cfg)[0], settings["user"], settings["password"]))
+                info = layout.read_layout(cluster_info(cfg, settings, data_dir, project))
                 if info["online_drives"] == cfg["drives"] and info["drives_per_set"]:
                     return time.time() - t0
                 last = info
@@ -68,7 +81,7 @@ def failure_test(cfg, settings, data_dir, project, directory, out_dir, n_reads, 
         if down:
             compose(cfg, settings, data_dir, project, "start", *services[-down:])
             t0 = time.time()
-            wait_ready(cfg, settings)
+            wait_ready(cfg, settings, data_dir, project)
             rows[-1] = rows[-1] + (round(time.time() - t0, 1),)
         else:
             rows[-1] = rows[-1] + (0.0,)
@@ -89,10 +102,10 @@ def run_one(name, cfg, settings, rep, run_dir, args):
     if up.returncode != 0:
         raise RuntimeError(f"compose up failed for {name}: {up.stderr}")
     try:
-        t_ready = wait_ready(cfg, settings)
+        t_ready = wait_ready(cfg, settings, data_dir, project)
         info = {}
         if cfg["type"] == "ec":
-            raw = layout.mc_info(endpoints(cfg)[0], settings["user"], settings["password"])
+            raw = cluster_info(cfg, settings, data_dir, project)
             info = layout.read_layout(raw)
             with open(os.path.join(out_dir, "layout.json"), "w") as f:
                 json.dump({"layout": info, "raw": raw, "image": settings["image"]}, f, indent=1)
@@ -126,7 +139,7 @@ def run_one(name, cfg, settings, rep, run_dir, args):
         for k in written:
             store.delete(k)
 
-        if args.failure:
+        if args.failure and rep <= settings["failure"].get("repetitions", args.reps):
             f = dict(settings["failure"])
             failure_test(cfg, settings, data_dir, project, directory, out_dir, 20 if args.quick else f["reads"],
                          f["down_counts"], rep)
@@ -145,22 +158,27 @@ def main():
     ap.add_argument("--quick", action="store_true", help="short workloads, for checking that the setup works")
     ap.add_argument("--keep-data", action="store_true")
     ap.add_argument("--run-id", default=time.strftime("%Y%m%d-%H%M%S"))
+    ap.add_argument("--image", help="override the MinIO image in configs.json (smoke tests only; recorded in run.json)")
     args = ap.parse_args()
+    if args.image:
+        settings["image"] = args.image
 
     if not os.path.isdir(os.path.join(ROOT, settings["dataset_dir"])):
         sys.exit(f"missing {settings['dataset_dir']}/ - run: python -m bench.dataset")
-    for tool in ("docker", "mc"):
-        if shutil.which(tool) is None:
-            sys.exit(f"`{tool}` not found on PATH")
-    # a file named `mc` on PATH is not enough: a failed download can leave an HTML page there
-    probe = subprocess.run(["mc", "--version"], capture_output=True, text=True)
-    if probe.returncode != 0 or "mc" not in (probe.stdout + probe.stderr).lower():
-        sys.exit("`mc` is on PATH but does not run (a failed download can leave an HTML page named mc). "
-                 "Install the MinIO client: `brew install minio/stable/mc`, then check `mc --version`.")
+    if shutil.which("docker") is None:
+        sys.exit("`docker` not found on PATH")
+    if not layout.host_mc_works():
+        print("note: no working `mc` on the host; using the mc inside the MinIO container for layout checks")
     run_dir = os.path.join(ROOT, "results", args.run_id)
     os.makedirs(run_dir, exist_ok=True)
+    def _ver(entry, *flags):
+        out = subprocess.run(["docker", "run", "--rm", "--entrypoint", entry, settings["image"], *flags],
+                             capture_output=True, text=True)
+        return (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr).strip() else "unknown"
+    versions = {"minio": _ver("minio", "--version"), "mc_in_image": _ver("mc", "--version")}
+    print("image:", settings["image"], "|", versions["minio"])
     with open(os.path.join(run_dir, "run.json"), "w") as f:
-        json.dump({"image": settings["image"], "configs": args.configs, "reps": args.reps,
+        json.dump({"image": settings["image"], "versions": versions, "configs": args.configs, "reps": args.reps,
                    "quick": args.quick, "settings": settings}, f, indent=1)
     for name in args.configs:
         for rep in range(1, args.reps + 1):

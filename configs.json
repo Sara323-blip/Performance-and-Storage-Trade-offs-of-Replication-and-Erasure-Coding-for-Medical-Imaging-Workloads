@@ -1,5 +1,5 @@
 {
-  "image": "quay.io/minio/minio:RELEASE.2024-12-13T22-19-12Z",
+  "image": "minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e",
   "bucket": "dicom-images",
   "user": "minioadmin",
   "password": "minioadmin123",
@@ -39,5 +39,5 @@
   "read": {"warmup": 50, "reads": 200, "seed": 1, "concurrency": 1},
   "mixed": {"duration_sec": 60, "warmup_sec": 5, "read_pct": 70, "seed": 2},
   "repetitions": 5,
-  "failure": {"reads": 100, "down_counts": [0, 1, 2]}
+  "failure": {"reads": 20, "down_counts": [0, 1, 2], "repetitions": 2}
 }

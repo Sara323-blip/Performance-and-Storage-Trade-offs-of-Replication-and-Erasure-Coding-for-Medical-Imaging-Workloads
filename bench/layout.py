@@ -27,17 +27,40 @@ def _walk_find(obj, key):
     return None
 
 
-def mc_info(endpoint, user, password):
-    host = endpoint.replace("http://", "")
-    env = dict(os.environ, MC_HOST_bench=f"http://{user}:{password}@{host}")
-    out = subprocess.run(["mc", "admin", "info", "--json", "bench"], capture_output=True, text=True, env=env, timeout=60)
-    if out.returncode != 0:
-        raise RuntimeError(f"mc admin info failed: {out.stderr.strip() or out.stdout.strip()}")
-    text = out.stdout.strip()
+def _parse_json_output(text):
+    text = text.strip()
     try:
         return json.loads(text)
     except json.JSONDecodeError:
         return json.loads(text.splitlines()[-1])
+
+
+def host_mc_works():
+    try:
+        out = subprocess.run(["mc", "--version"], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.returncode == 0 and "mc" in (out.stdout + out.stderr).lower()
+
+
+def mc_info(endpoint, user, password, docker_exec=None, compose_env=None):
+    """`mc admin info --json` for a running cluster.
+
+    Uses the `mc` on the host when it works; otherwise `docker_exec` (a command prefix such as
+    ["docker", "compose", "-f", f, "-p", p, "exec", "-T", "minio1"]) runs the `mc` that ships inside the MinIO image.
+    """
+    if docker_exec is None:
+        host = endpoint.replace("http://", "")
+        env = dict(os.environ, MC_HOST_bench=f"http://{user}:{password}@{host}")
+        cmd = ["mc", "admin", "info", "--json", "bench"]
+    else:
+        env = compose_env            # compose needs MINIO_IMAGE, DATA_DIR, PARITY to interpolate the file
+        cmd = docker_exec[:-1] + ["-e", f"MC_HOST_bench=http://{user}:{password}@localhost:9000", docker_exec[-1],
+                                  "mc", "admin", "info", "--json", "bench"]
+    out = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
+    if out.returncode != 0:
+        raise RuntimeError(f"mc admin info failed: {out.stderr.strip() or out.stdout.strip()}")
+    return _parse_json_output(out.stdout)
 
 
 def read_layout(info):
