@@ -152,6 +152,11 @@ def main():
     for tool in ("docker", "mc"):
         if shutil.which(tool) is None:
             sys.exit(f"`{tool}` not found on PATH")
+    # a file named `mc` on PATH is not enough: a failed download can leave an HTML page there
+    probe = subprocess.run(["mc", "--version"], capture_output=True, text=True)
+    if probe.returncode != 0 or "mc" not in (probe.stdout + probe.stderr).lower():
+        sys.exit("`mc` is on PATH but does not run (a failed download can leave an HTML page named mc). "
+                 "Install the MinIO client: `brew install minio/stable/mc`, then check `mc --version`.")
     run_dir = os.path.join(ROOT, "results", args.run_id)
     os.makedirs(run_dir, exist_ok=True)
     with open(os.path.join(run_dir, "run.json"), "w") as f:

@@ -49,3 +49,5 @@ Configurations (`configs.json`): `ec-4+2` (6 drives), `ec-5+2` (7 drives), `ec10
 * `mc admin info` JSON keys and the `docker compose stop/start` failure test were written against the documented
   behaviour and could not be run in the environment where this branch was prepared (no Docker daemon); the
   `--quick` run is the first thing to try. Data directories are created by Docker and may need `sudo` to delete on Linux.
+
+- `mc` must be the real MinIO client (`brew install minio/stable/mc`); `bench.run_all` checks that `mc --version` runs before starting.
