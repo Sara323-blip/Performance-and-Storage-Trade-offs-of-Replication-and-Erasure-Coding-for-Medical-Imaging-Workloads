@@ -1,8 +1,8 @@
 # Replication vs. erasure coding for DICOM objects on MinIO
 
-Benchmark code for the paper "Performance and Storage Trade-offs of Replication and Erasure Coding for
-Medical Imaging Workloads". **This branch fixes the benchmark; the paper's numbers have not been regenerated
-yet.** Run the experiment (below) and take every number in the paper from `bench.aggregate`.
+Benchmark code and results for the paper "Erasure-Coding Parity Levels versus Client-Side Replication for
+DICOM-Sized Objects on MinIO". The results reported in the paper are in `results/full1/`;
+`python -m bench.aggregate results/full1` regenerates its tables and summary from the CSV/JSON files there.
 
 ## What was wrong in the first version (see `legacy/`)
 
@@ -27,7 +27,7 @@ The old results are kept in `legacy/results_invalid_configs/` for the record onl
 ## Run
 
 ```bash
-pip install -r requirements.txt            # needs Docker (compose v2) and the MinIO client `mc` on PATH
+pip install -r requirements.txt            # needs Docker (compose v2)
 python -m bench.dataset                    # 100 synthetic CT slices, 512x512x16 bit -> dicom_files/
 python -m unittest discover -s tests       # checks that need no Docker
 python -m bench.run_all --configs ec10-6+4 --reps 1 --quick      # smoke test of the whole pipeline
@@ -42,22 +42,26 @@ Configurations (`configs.json`): `ec-4+2` (6 drives), `ec-5+2` (7 drives), `ec10
 ## Limits to state in the paper
 
 * Everything runs in containers on one laptop: no real network, shared CPU and disk.
-* The 4+2, 5+2 and replication clusters have different node counts (3, 7, 3). Only the 10-drive parity sweep
-  holds the hardware layout fixed; use it to separate the effect of parity from the effect of cluster size.
+* The 4+2, 5+2 and replication clusters have 3, 7 and 3 nodes, and the 10-drive clusters have 5. Only the
+  10-drive parity sweep holds the hardware layout fixed while the parity changes.
 * Replication is emulated by the client (parallel writes, read from a random replica). It is not a MinIO feature.
 * Synthetic pixel data; file content does not matter for storage cost, but it does for any compression.
-* `mc admin info` JSON keys and the `docker compose stop/start` failure test were written against the documented
-  behaviour and could not be run in the environment where this branch was prepared (no Docker daemon); the
-  `--quick` run is the first thing to try. Data directories are created by Docker and may need `sudo` to delete on Linux.
-
-- `mc` must be the real MinIO client (`brew install minio/stable/mc`); `bench.run_all` checks that `mc --version` runs before starting.
+* The client runs on the host and reaches the containers through published ports. The data directories are host
+  directories mounted into the containers. Caches were not dropped between phases.
+* Configurations ran one after another, all repetitions of one before the next, not in random order.
+* In the failure test the client is given the list of nodes that are still up and sends requests only to them,
+  so it does not measure failure detection or client failover.
+* `failure.csv` holds a summary (counts, mean, p95, recovery time) for each set of 20 reads, not each read.
+* A host `mc` (the MinIO client, `brew install minio/stable/mc`) is optional; without it the `mc` inside the
+  MinIO image is used. Data directories are created by Docker and may need `sudo` to delete on Linux.
 
 ## Results of the run reported in the paper
 
-`results/full1/` holds the raw per-operation CSV/JSON files of the run (6 configurations x 5 repetitions; failure test
-on repetitions 1-2) and the generated `summary.csv`, `table_x.tex`, `table_layout.tex`, `table_failure.tex`,
-`numbers.tex` and figures. Two repetitions looked unhealthy at upload time (EC 4+2 repetition 1: 33 of 200 reads failed
-and 39.4 % overhead; EC 7+3 repetition 3: 50.6 % instead of 43.8 % overhead). Both were repeated
+`results/full1/` holds the CSV/JSON files of the run (6 configurations x 5 repetitions; failure test
+on repetitions 1-2; upload, read and mixed files are per operation) and the generated `summary.csv`, `table_x.tex`, `table_layout.tex`, `table_failure.tex`,
+`numbers.tex` and figures. Two repetitions looked unhealthy after inspection (EC 4+2 repetition 1: 33 of 200 reads failed
+and 39.4 % overhead instead of 50.5 %; EC 7+3 repetition 3: 50.6 % instead of 43.8 % overhead, no failed
+operations). The cause was not determined. Both were repeated
 (`bench.run_all --only-rep`); the original data are in `results/excluded_reps/` and
 `results/full1/summary_incl_excluded_reps.csv` shows the summary with them included (same pattern of
 non-overlapping intervals). MinIO image: `RELEASE.2025-09-07T16-13-09Z`, pinned by digest in `configs.json`.
