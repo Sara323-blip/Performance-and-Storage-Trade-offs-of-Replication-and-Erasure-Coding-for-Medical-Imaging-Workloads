@@ -3,3 +3,11 @@ dicom_files/
 __pycache__/
 *.pyc
 .DS_Store
+# journal campaign
+.venv/
+datasets/
+tools/bin/
+hosts.yaml
+results/CURRENT_RUN*
+results/LAST_RUN*
+results/2*

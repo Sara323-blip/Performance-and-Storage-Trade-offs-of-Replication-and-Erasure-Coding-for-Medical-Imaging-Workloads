@@ -48,8 +48,9 @@ def aggregate(run_dir):
         cdir = os.path.join(run_dir, cfg)
         if not os.path.isdir(cdir):
             continue
+        # repN only: kept earlier attempts (repN.interrupted-1, repN.failed-1) are not part of the results
         reps = [one_rep(os.path.join(cdir, r)) for r in sorted(os.listdir(cdir))
-                if r.startswith("rep") and os.path.exists(os.path.join(cdir, r, "mixed.csv"))]
+                if r.startswith("rep") and r[3:].isdigit() and os.path.exists(os.path.join(cdir, r, "mixed.csv"))]
         if not reps:
             continue
         out[cfg] = {"n_reps": len(reps)}

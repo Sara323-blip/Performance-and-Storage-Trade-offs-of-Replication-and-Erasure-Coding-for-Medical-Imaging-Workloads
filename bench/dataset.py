@@ -5,6 +5,8 @@ CT slice. (The first version of the study used 256 x 256, about 129 KB, which is
 Pixel data are smooth structure plus noise, seeded, so files are reproducible and not constant.
 
 Usage: python -m bench.dataset --out dicom_files --count 100 --rows 512 --cols 512 --seed 0
+       add --fixed-uids to derive every DICOM UID from the seed, so the files are byte-identical on every
+       machine and can be checked with checksums (used by the journal campaign).
 """
 import argparse
 import os
@@ -33,14 +35,19 @@ def main():
     ap.add_argument("--rows", type=int, default=512)
     ap.add_argument("--cols", type=int, default=512)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--fixed-uids", action="store_true", help="derive UIDs from the seed (reproducible bytes)")
     a = ap.parse_args()
+
+    def uid(tag):
+        return generate_uid(entropy_srcs=[f"minio-ec-bench/{a.seed}/{a.rows}x{a.cols}/{tag}"]) if a.fixed_uids \
+            else generate_uid()
     os.makedirs(a.out, exist_ok=True)
     rng = np.random.default_rng(a.seed)
-    study_uid, series_uid = generate_uid(), generate_uid()
+    study_uid, series_uid = uid("study"), uid("series")
     for i in range(a.count):
         meta = FileMetaDataset()
         meta.MediaStorageSOPClassUID = "1.2.840.10008.5.1.4.1.1.2"   # CT Image Storage
-        meta.MediaStorageSOPInstanceUID = generate_uid()
+        meta.MediaStorageSOPInstanceUID = uid(f"instance/{i}")
         meta.TransferSyntaxUID = ExplicitVRLittleEndian
         ds = Dataset()
         ds.file_meta = meta

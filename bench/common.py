@@ -10,6 +10,7 @@ import json
 import math
 import os
 import random
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -78,14 +79,31 @@ def endpoints(cfg):
     return [f"http://localhost:{p}" for p in node_ports(cfg)]
 
 
-def make_client(endpoint, user, password):
+def make_client(endpoint, user, password, no_retry=False):
+    """S3 client for one endpoint.
+
+    no_retry=True gives exactly one attempt per request (used by the journal failure test, so that every
+    attempt and its time are visible); the default keeps the setting of the ICCA runs.
+    """
     import boto3
     from botocore.config import Config
+    retries = {"total_max_attempts": 1, "mode": "standard"} if no_retry else {"max_attempts": 1, "mode": "standard"}
     return boto3.client(
         "s3", endpoint_url=endpoint, aws_access_key_id=user, aws_secret_access_key=password,
         region_name="us-east-1", use_ssl=False,
-        config=Config(retries={"max_attempts": 1, "mode": "standard"}, max_pool_connections=16,
+        config=Config(retries=retries, max_pool_connections=16,
                       connect_timeout=5, read_timeout=15, s3={"addressing_style": "path"}))
+
+
+def error_label(exc):
+    """Short, stable label for an exception: the S3 error code when there is one, else the class name."""
+    try:
+        code = exc.response["Error"]["Code"]          # botocore ClientError
+        if code:
+            return f"S3:{code}"
+    except (AttributeError, KeyError, TypeError):
+        pass
+    return type(exc).__name__
 
 
 class Store:
@@ -98,16 +116,18 @@ class Store:
                         random replica and falls back to the others if it fails.
     """
 
-    def __init__(self, cfg, settings, client_factory=None, alive=None, seed=0):
+    def __init__(self, cfg, settings, client_factory=None, alive=None, seed=0, eps=None):
         self.cfg = cfg
         self.bucket = settings["bucket"]
         factory = client_factory or (lambda ep: make_client(ep, settings["user"], settings["password"]))
-        self.endpoints = endpoints(cfg)
+        # eps: the endpoint URLs of the cluster (separate machines); default: the local Docker ports
+        self.endpoints = list(eps) if eps else endpoints(cfg)
         self.clients = {ep: factory(ep) for ep in self.endpoints}
         self.alive = list(alive) if alive is not None else list(self.endpoints)
         self.type = cfg["type"]
         self.rng = random.Random(seed)
         self._rr = 0
+        self._rr_lock = threading.Lock()        # concurrent readers share the round-robin counter
         self._pool = ThreadPoolExecutor(max_workers=max(1, len(self.endpoints)))
 
     # -- helpers ------------------------------------------------------------
@@ -122,8 +142,9 @@ class Store:
                 break
 
     def _next_ec_endpoint(self):
-        ep = self.alive[self._rr % len(self.alive)]
-        self._rr += 1
+        with self._rr_lock:
+            ep = self.alive[self._rr % len(self.alive)]
+            self._rr += 1
         return ep
 
     # -- operations: return (latency_ms or None, endpoint, ok) -------------------
@@ -161,6 +182,36 @@ class Store:
             except Exception:
                 continue
         return (time.perf_counter() - t0) * 1000, order[-1], False
+
+    def get_detailed(self, key, fallback=False):
+        """Like get(), but records every attempt: which endpoint, how long, and the error.
+
+        fallback=False: EC reads go to one endpoint only (as get()); replication tries the replicas in random order.
+        fallback=True:  EC reads also try the other endpoints in turn when one fails, like a client or load
+                        balancer that does not know which nodes are down.
+        Returns a dict: ms (total), endpoint (the one that answered, or the last tried), ok, error (last error
+        label or ""), attempts ("endpoint|ms|error;..." for every attempt).
+        """
+        if self.type == "ec":
+            first = self._next_ec_endpoint()
+            order = [first] + ([ep for ep in self.alive if ep != first] if fallback else [])
+        else:
+            order = self.rng.sample(self.alive, len(self.alive))
+        t0 = time.perf_counter()
+        attempts, last_err = [], ""
+        for ep in order:
+            ta = time.perf_counter()
+            try:
+                resp = self.clients[ep].get_object(Bucket=self.bucket, Key=key)
+                resp["Body"].read()
+                attempts.append(f"{ep}|{(time.perf_counter() - ta) * 1000:.1f}|")
+                return {"ms": (time.perf_counter() - t0) * 1000, "endpoint": ep, "ok": True, "error": "",
+                        "attempts": ";".join(attempts)}
+            except Exception as e:
+                last_err = error_label(e)
+                attempts.append(f"{ep}|{(time.perf_counter() - ta) * 1000:.1f}|{last_err}")
+        return {"ms": (time.perf_counter() - t0) * 1000, "endpoint": order[-1], "ok": False, "error": last_err,
+                "attempts": ";".join(attempts)}
 
     def delete(self, key):
         for ep in (self.alive if self.type != "ec" else self.alive[:1]):
