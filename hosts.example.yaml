@@ -1,0 +1,53 @@
+# Copy this file to hosts.yaml and fill in your machines. This is the only file you need to edit.
+#
+# Machines: 1 client (the machine where you run ./run_everything.sh) and 7 servers.
+#  - The client must not be one of the servers.
+#  - The servers should be the same model, on the same switch, running Linux.
+#  - Each server needs 2 data disks (or at least 2 separate partitions), mounted at the paths below.
+#    The benchmark only writes and deletes inside <disk>/minio-bench-data, but use disks without
+#    important data anyway. Do not use the system disk.
+#  - With fewer than 7 servers, configurations that need more are skipped and reported.
+
+transport: ssh                 # real machines over SSH (do not change)
+
+# How MinIO runs on the servers (choose one; see README_FOR_OPERATOR.md):
+#   native  the MinIO program runs directly on each server. The script copies it over SSH. Docker is not needed.
+#   docker  MinIO runs in a Docker container on each server (host networking, the data disks mounted into the
+#           container). Needs Docker on every server and the login user in the `docker` group.
+minio_runtime: native
+# docker_image:                # only for docker: leave out to use the image pinned in configs.json
+
+user: bench                    # login name on all servers (the same on every server)
+ssh_key: ~/.ssh/id_ed25519     # private key on the client that logs in to every server without a password
+ssh_port: 22
+
+workdir: ~/minio-bench         # folder on each server for MinIO, logs and samples (created automatically)
+minio_port: 9000               # must be free on every server
+console_port: 9001             # must be free on every server
+
+client:
+  name: client
+  address: 192.168.10.100      # this machine's address on the same network
+
+servers:                       # the order matters: configurations use the first N servers
+  - name: node1
+    address: 192.168.10.1
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node2
+    address: 192.168.10.2
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node3
+    address: 192.168.10.3
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node4
+    address: 192.168.10.4
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node5
+    address: 192.168.10.5
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node6
+    address: 192.168.10.6
+    drives: [/mnt/disk1, /mnt/disk2]
+  - name: node7
+    address: 192.168.10.7
+    drives: [/mnt/disk1, /mnt/disk2]
