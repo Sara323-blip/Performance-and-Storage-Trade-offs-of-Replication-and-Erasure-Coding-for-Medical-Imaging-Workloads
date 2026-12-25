@@ -9,6 +9,11 @@ minio_bin: /usr/local/bin/minio
 minio_port: 9000
 console_port: 9001
 
+# MinIO is archived; the pinned release of journal.json can no longer be downloaded (dl.min.io: 410, images removed).
+# The k3s run uses the newest build still available, from the image in k8s/Containerfile.server.
+minio_release: RELEASE.2026-12-21T00-09-29Z
+minio_source: cgr.dev/chainguard/minio@sha256:5c811a8c8f15acb94880f795e5544b76ef25f83f091327d13be73709b016cf4f (mc from cgr.dev/chainguard/minio-client@sha256:6bca8665beeac562caf45207060372e49e24b60a94eded2107d78a10345852c3)
+
 client:
   name: client
 

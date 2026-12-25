@@ -44,6 +44,8 @@ class Hosts:
     container_name: str = "mb-minio"        # name of the MinIO container on every server (runtime "docker")
     namespace: str = ""                     # transport "k8s": namespace of the server pods
     k8s_container: str = "server"           # transport "k8s": container name in the server pods
+    minio_release: str = ""                 # expected MinIO version if it differs from journal.json (k8s images)
+    minio_source: str = ""                  # where that MinIO build comes from (recorded in preflight.json)
 
     def server_url(self, s):
         return s.client_url or f"http://{s.address}:{self.minio_port}"
@@ -85,6 +87,8 @@ def load_hosts(path):
         docker_image=str(raw.get("docker_image", "")),
         namespace=str(raw.get("namespace", "")),
         k8s_container=str(raw.get("k8s_container", "server")),
+        minio_release=str(raw.get("minio_release", "")),
+        minio_source=str(raw.get("minio_source", "")),
     )
     if transport == "k8s" and not _SAFE_NAME.match(h.namespace):
         raise ValueError(f"{path}: transport k8s needs 'namespace'")

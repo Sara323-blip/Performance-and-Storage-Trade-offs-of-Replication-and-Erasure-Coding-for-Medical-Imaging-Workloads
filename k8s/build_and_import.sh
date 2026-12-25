@@ -11,7 +11,6 @@ NODES=(192.168.1.42 192.168.1.142)        # t495, beelink
 TAG=$(git rev-parse --short HEAD)
 [ -z "$(git status --porcelain -- bench k8s run_everything.sh configs.json journal.json)" ] \
   || echo "warning: uncommitted changes in the code; the image records them as uncommitted"
-[ -x tools/bin/linux-amd64/minio ] || tools/get_binaries.sh
 mkdir -p k8s/out
 podman build -f k8s/Containerfile.server -t "localhost/minio-bench-server:$TAG" .
 podman build -f k8s/Containerfile.client -t "localhost/minio-bench-client:$TAG" .

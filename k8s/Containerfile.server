@@ -1,9 +1,13 @@
 # Server image: one "machine" of the benchmark. The pod runs `sleep infinity`; the client starts MinIO inside it
-# with kubectl exec. MinIO and mc are the pinned releases from tools/get_binaries.sh (journal.json).
+# with kubectl exec. MinIO is archived and the pinned release of journal.json can no longer be downloaded, so the
+# programs come from the newest build still available (Chainguard), pinned by digest. Both are static binaries.
+FROM cgr.dev/chainguard/minio@sha256:5c811a8c8f15acb94880f795e5544b76ef25f83f091327d13be73709b016cf4f AS minio
+FROM cgr.dev/chainguard/minio-client@sha256:6bca8665beeac562caf45207060372e49e24b60a94eded2107d78a10345852c3 AS mc
 FROM docker.io/library/debian:trixie-slim
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       iperf3 fio iptables procps tar util-linux iproute2 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-COPY tools/bin/linux-amd64/minio tools/bin/linux-amd64/mc /usr/local/bin/
-RUN chmod +x /usr/local/bin/minio /usr/local/bin/mc && minio --version | head -n 1
+COPY --from=minio /usr/bin/minio /usr/local/bin/minio
+COPY --from=mc /usr/bin/mc /usr/local/bin/mc
+RUN minio --version | head -n 1 && mc --version | head -n 1
 CMD ["sleep", "infinity"]

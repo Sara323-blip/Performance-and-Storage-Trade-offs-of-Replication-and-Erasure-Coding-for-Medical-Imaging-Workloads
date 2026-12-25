@@ -170,6 +170,10 @@ Steps:
 5. Copy the results with `kubectl cp minio-bench/<client pod>:/results/<run>.zip results/k3s-<run>.zip`.
 6. Run `k8s/cleanup.sh` to remove the namespace and the hostPath folders.
 
+MinIO is archived, and the release pinned in `journal.json` can no longer be downloaded. The k8s images use the
+newest build still available (Chainguard, pinned by digest in `k8s/Containerfile.server`). `minio_release` in
+`k8s/hosts.k8s.yaml` sets the expected version. `preflight.json` records the version and the source.
+
 Results of a k8s run show `transport: k8s` in `preflight.json`. Do not mix them with results from separate machines.
 Limits: several server pods share one node, so they share its CPU, network card and disk. The pod network adds
 overhead. A failure of a whole node is not tested.

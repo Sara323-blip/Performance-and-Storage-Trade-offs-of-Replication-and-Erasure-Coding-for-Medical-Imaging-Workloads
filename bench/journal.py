@@ -539,6 +539,8 @@ class Campaign:
     def stage_preflight(self):
         rep = {"time": datetime.datetime.now().isoformat(timespec="seconds"), "transport": self.t.kind,
                "minio_runtime": self.hosts.runtime,
+               "minio_release": self.hosts.minio_release or self.j["minio_release"],
+               "minio_source": self.hosts.minio_source or None,
                "docker_image": self.hosts.docker_image if self.hosts.runtime == "docker" else None,
                "client": {"platform": platform.platform(), "python": sys.version.split()[0]}, "servers": {}}
         problems, warnings = [], []
@@ -647,7 +649,7 @@ class Campaign:
         self.log(f"pre-flight check passed ({len(self.hosts.servers)} servers, transport {self.t.kind})")
 
     def stage_install(self):
-        want = self.j["minio_release"]
+        want = self.hosts.minio_release or self.j["minio_release"]
         for s in self.hosts.servers:
             self.t.run(s, f"mkdir -p {self.hosts.workdir}/bin {self.hosts.workdir}/logs {self.hosts.workdir}/samples")
             for script in ("sampler.sh", "hwinfo.sh"):
