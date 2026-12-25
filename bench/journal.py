@@ -49,7 +49,8 @@ from .workloads import PREFIX, mixed_workload, raw_bytes, read_workload, upload_
 
 BENCH = os.path.join(ROOT, "bench")
 STAGES = ["preflight", "install", "hwinfo", "baseline", "dataset", "smoke", "sampler_check",
-          "e1", "e2", "e4", "healing", "summaries", "collect"]
+          "e1", "e2", "e4", "healing", "repeat", "summaries",
+          "collect"]
 REPLACE_KEYS = ("configs", "datasets", "sizes", "methods", "down_counts", "concurrency", "reads")
 
 
@@ -204,8 +205,13 @@ class Campaign:
         rng.shuffle(e4)
         heal = [{"config": c, "rep": r} for c in ec for r in range(1, self.j["healing"]["repetitions"] + 1)]
         rng.shuffle(heal)
+        rj = self.j["repeat"]
+        rep_cfgs = self.runnable_configs(rj["configs"])
+        repeat = [{"config": c, "rep": r} for c in rep_cfgs for r in range(1, rj["repetitions"] + 1)]
+        rng.shuffle(repeat)
         plan = {"seed": self.j["seed"], "quick": self.args.quick, "configs": configs,
-                "skipped_configs": self.skipped_configs, "e1": e1, "e2": e2, "e4": e4, "healing": heal}
+                "skipped_configs": self.skipped_configs, "e1": e1, "e2": e2, "e4": e4, "healing": heal,
+                "repeat": repeat}
         with open(path, "w") as f:
             json.dump(plan, f, indent=1)
         if self.skipped_configs:
@@ -270,6 +276,7 @@ class Campaign:
         with ph("upload"):
             up = upload_dataset(store, ds_dir)
         write_csv(os.path.join(out_dir, "upload.csv"), ["key", "ms", "ok"], up)
+        self.save_errors(store, out_dir)
         if not all(r[2] for r in up):
             raise RuntimeError(f"{sum(1 for r in up if not r[2])} uploads failed")
         time.sleep(2)                                   # let MinIO finish writing metadata
@@ -280,6 +287,13 @@ class Campaign:
               "ready_sec": meta.get("ready_sec")}
         with open(os.path.join(out_dir, "overhead.json"), "w") as f:
             json.dump(ov, f, indent=1)
+
+    @staticmethod
+    def save_errors(store, out_dir):
+        """Error code of every failed attempt so far; the file exists only if something failed."""
+        if store.errors:
+            write_csv(os.path.join(out_dir, "errors.csv"), ["unix_time", "op", "key", "endpoint", "error"],
+                      store.errors)
 
     # -- experiments ------------------------------------------------------------------------------------
     def run_standard(self, name, rep, out_dir, j, sample=True, extra_meta=None):
@@ -316,6 +330,7 @@ class Campaign:
                 mrows, written = mixed_workload(store, ds, mixed["duration_sec"], mixed["warmup_sec"],
                                                 mixed["read_pct"], mixed["seed"] + rep)
             write_csv(os.path.join(out_dir, "mixed.csv"), ["t_sec", "op", "ms", "ok"], mrows)
+            self.save_errors(store, out_dir)
             for k in written:
                 store.delete(k)
 
@@ -408,6 +423,7 @@ class Campaign:
                 with ph(f"read-c{c}"):
                     rows = read_workload(store, ds, e4["reads"][size], e4["warmup"], 7 + rep * 10 + c, c)
                 write_csv(os.path.join(out_dir, f"read_c{c}.csv"), ["i", "key", "endpoint", "ms", "ok"], rows)
+                self.save_errors(store, out_dir)
 
     def run_healing(self, name, rep, out_dir, j):
         cfg = self.settings["configs"][name]
@@ -461,6 +477,62 @@ class Campaign:
                 self.incident(f"healing {name} rep{rep}: {before} of {n_obj} objects on the drive before the wipe")
             if done_sec is None:
                 self.incident(f"healing {name} rep{rep}: not complete after {hj['timeout_sec']} s")
+
+    def run_repeat(self, name, rep, out_dir, j):
+        """Fresh cluster, upload, then check what is on disk and whether every server can read every object.
+
+        The conference study excluded two runs (failed reads with less data on disk than expected, and more data
+        than expected) without enough records to explain them. This repeats that start and keeps the evidence:
+        error codes, bytes per object on every drive at three moments, and the server logs. No retries.
+        """
+        cfg = self.settings["configs"][name]
+        settle = j["repeat"]["settle_sec"]
+        ds = self.dataset_dir(j["default_dataset"], j)
+        keys = [PREFIX + n for n in dataset_files(ds)]
+        raw = raw_bytes(ds)
+        ph = Phases()
+        disk, reads, overhead = [], [], {}
+        with self.fresh_cluster(name, out_dir, ph, sample=False) as (cl, meta):
+            meta.update(rep=rep, dataset=os.path.basename(ds))
+            before = cl.data_bytes()
+
+            def measure(when):
+                with ph(f"disk-{when}"):
+                    overhead[when] = ((cl.data_bytes() - before) / raw - 1.0) * 100.0
+                    disk.extend((when, *row) for row in cl.object_bytes(PREFIX))
+
+            try:
+                store = self.noretry_store(cfg, cl.urls(), seed=rep)
+                with ph("upload"):
+                    up = upload_dataset(store, ds)
+                uploaded = time.time()
+                write_csv(os.path.join(out_dir, "upload.csv"), ["key", "ms", "ok"], up)
+                self.save_errors(store, out_dir)
+                time.sleep(2)                           # the moment at which E1 measures the overhead
+                measure("2s")
+                time.sleep(max(0.0, settle - (time.time() - uploaded)))
+                measure("settled")
+                with ph("read-all"):
+                    for url in cl.urls():
+                        one = self.noretry_store(cfg, [url], seed=rep)
+                        for k in keys:
+                            r = one.get_detailed(k)
+                            reads.append((url, k, round(r["ms"], 3), r["ok"], r["error"]))
+                measure("after-reads")
+                errors = sorted({e[4] for e in store.errors} | {r[4] for r in reads if r[4]})
+                res = {"objects": len(keys), "uploads_failed": sum(1 for r in up if not r[2]),
+                       "reads": len(reads), "reads_failed": sum(1 for r in reads if not r[3]),
+                       "errors": ";".join(errors), "overhead_pct_2s": round(overhead["2s"], 3),
+                       "overhead_pct_settled": round(overhead["settled"], 3),
+                       "overhead_pct_after_reads": round(overhead["after-reads"], 3), "settle_sec": settle}
+                with open(os.path.join(out_dir, "repeat.json"), "w") as f:
+                    json.dump(res, f, indent=1)
+                if res["uploads_failed"] or res["reads_failed"]:
+                    self.incident(f"repeat {name} rep{rep}: {res['uploads_failed']} uploads and "
+                                  f"{res['reads_failed']} reads failed ({res['errors']})")
+            finally:
+                write_csv(os.path.join(out_dir, "disk.csv"), ["when", "server", "drive", "object", "bytes"], disk)
+                write_csv(os.path.join(out_dir, "read_all.csv"), ["endpoint", "key", "ms", "ok", "error"], reads)
 
     # -- stages ------------------------------------------------------------------------------------------
     def stage_preflight(self):
@@ -675,6 +747,9 @@ class Campaign:
             out = os.path.join(base, "healing", c)
             self.task(f"smoke/healing/{c}", lambda: self.run_healing(c, 1, out, jq), out, fatal=True)
             self.check_files(out, ["healing.json"])
+            out = os.path.join(base, "repeat", c)
+            self.task(f"smoke/repeat/{c}", lambda: self.run_repeat(c, 1, out, jq), out, fatal=True)
+            self.check_files(out, ["repeat.json", "disk.csv", "read_all.csv"])
         self.log("  smoke tests passed: every experiment ran once and wrote its files")
 
     def check_files(self, out_dir, names):
@@ -720,6 +795,12 @@ class Campaign:
             self.task(f"healing/{t['config']}/rep{t['rep']}",
                       lambda t=t, out=out: self.run_healing(t["config"], t["rep"], out, self.j), out)
 
+    def stage_repeat(self, plan):
+        for t in plan.get("repeat", []):              # a plan made before this stage existed has none
+            out = os.path.join(self.run_dir, "repeat", t["config"], f"rep{t['rep']}")
+            self.task(f"repeat/{t['config']}/rep{t['rep']}",
+                      lambda t=t, out=out: self.run_repeat(t["config"], t["rep"], out, self.j), out)
+
     def stage_summaries(self):
         out = os.path.join(self.run_dir, "summaries")
         os.makedirs(out, exist_ok=True)
@@ -734,6 +815,7 @@ class Campaign:
                     shutil.copy(os.path.join(e1, f), os.path.join(out, f"e1_{f}"))
         self._concat(os.path.join(self.run_dir, "e2"), "failure_summary.csv", os.path.join(out, "e2_failure_summary.csv"))
         self._concat(os.path.join(self.run_dir, "healing"), "healing.json", os.path.join(out, "healing_summary.csv"))
+        self._concat(os.path.join(self.run_dir, "repeat"), "repeat.json", os.path.join(out, "repeat_summary.csv"))
         rows = []
         for dirpath, _d, files in os.walk(os.path.join(self.run_dir, "e4")):
             for fn in sorted(files):
@@ -807,7 +889,7 @@ class Campaign:
                 continue
             if st in ("smoke", "sampler_check"):
                 getattr(self, f"stage_{st}")()
-            elif st in ("e1", "e2", "e4", "healing"):
+            elif st in ("e1", "e2", "e4", "healing", "repeat"):
                 getattr(self, f"stage_{st}")(plan)
             elif st == "collect":
                 self.stage_collect()                   # always: packs whatever exists, also after a resume

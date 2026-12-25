@@ -46,6 +46,13 @@
     "poll_sec": 2
   },
 
+  "repeat": {
+    "_about": "Failed runs of the conference study: start a fresh cluster, upload, measure the bytes of every object on every drive (after 2 s, after settle_sec and after reading), and read every object through every server. No retries.",
+    "configs": ["ec-4+2", "ec10-7+3"],
+    "repetitions": 10,
+    "settle_sec": 30
+  },
+
   "sampler_check": {
     "_about": "Same configuration twice, without and with resource sampling, to show that sampling does not change the latencies.",
     "config": "ec10-6+4"
@@ -63,6 +70,7 @@
     "e2": {"repetitions": 1, "methods": ["stop", "kill", "netdrop"], "down_counts": [1], "reads": 12},
     "e4": {"repetitions": 1, "sizes": ["0.5MB", "5MB"], "concurrency": [1, 4], "reads": {"0.5MB": 20, "5MB": 10}, "warmup": 2},
     "healing": {"repetitions": 1, "timeout_sec": 300},
+    "repeat": {"configs": ["ec-4+2"], "repetitions": 1, "settle_sec": 5},
     "sampler_check": {"config": "ec-4+2"}
   }
 }

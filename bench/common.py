@@ -128,6 +128,7 @@ class Store:
         self.rng = random.Random(seed)
         self._rr = 0
         self._rr_lock = threading.Lock()        # concurrent readers share the round-robin counter
+        self.errors = []                        # (unix time, op, key, endpoint, error) of every failed attempt
         self._pool = ThreadPoolExecutor(max_workers=max(1, len(self.endpoints)))
 
     # -- helpers ------------------------------------------------------------
@@ -147,6 +148,9 @@ class Store:
             self._rr += 1
         return ep
 
+    def _note(self, op, key, ep, exc):
+        self.errors.append((round(time.time(), 3), op, key, ep, error_label(exc)))
+
     # -- operations: return (latency_ms or None, endpoint, ok) -------------------
     def put(self, key, data):
         t0 = time.perf_counter()
@@ -155,7 +159,8 @@ class Store:
             try:
                 self.clients[ep].put_object(Bucket=self.bucket, Key=key, Body=data)
                 ok = True
-            except Exception:
+            except Exception as e:
+                self._note("put", key, ep, e)
                 ok = False
             return (time.perf_counter() - t0) * 1000, ep, ok
         futures = [(ep, self._pool.submit(self.clients[ep].put_object, Bucket=self.bucket, Key=key, Body=data))
@@ -164,7 +169,8 @@ class Store:
         for ep, fu in futures:
             try:
                 fu.result()
-            except Exception:
+            except Exception as e:
+                self._note("put", key, ep, e)
                 ok = False
         return (time.perf_counter() - t0) * 1000, "all", ok
 
@@ -179,7 +185,8 @@ class Store:
                 resp = self.clients[ep].get_object(Bucket=self.bucket, Key=key)
                 resp["Body"].read()
                 return (time.perf_counter() - t0) * 1000, ep, True
-            except Exception:
+            except Exception as e:
+                self._note("get", key, ep, e)
                 continue
         return (time.perf_counter() - t0) * 1000, order[-1], False
 

@@ -170,13 +170,22 @@ class RemoteCluster:
         return info
 
     # -- measurements on the servers ----------------------------------------------------
+    def file_sizes(self, s, paths):
+        """(bytes, path) of every regular file under `paths` on server s.
+
+        Folder entries are not counted (ext4 reports 4096 bytes for each), so the overhead is measured as in the
+        conference runs (bench/layout.py dir_bytes). Needs only sh and du, which the dry run containers have.
+        """
+        cmd = (f"out=$(du -ab {paths}) || exit 1; printf '%s\\n' \"$out\" | "
+               "while read -r size file; do if [ -f \"$file\" ]; then echo \"$size $file\"; fi; done")
+        out = self.t.run(s, cmd, timeout=300)
+        pairs = (line.split(None, 1) for line in out.stdout.splitlines() if line.strip())
+        return [(int(size), path) for size, path in pairs]
+
     def data_bytes(self):
-        """Apparent bytes under the data directories this configuration uses (like du -sb), summed."""
-        total = 0
-        for s in self.nodes:
-            out = self.t.run(s, f"du -sb {' '.join(s.data_dirs(self.per_node))}", timeout=300)
-            total += sum(int(line.split()[0]) for line in out.stdout.splitlines() if line.strip())
-        return total
+        """Bytes of all files under the data directories this configuration uses, summed over the servers."""
+        return sum(size for s in self.nodes
+                   for size, _ in self.file_sizes(s, " ".join(s.data_dirs(self.per_node))))
 
     def count_objects(self, s, drive_index, prefix):
         """Objects that have their metadata (xl.meta) on one drive, counted with a shell glob (no find needed)."""
@@ -184,6 +193,19 @@ class RemoteCluster:
         pattern = f"{d}/{self.settings['bucket']}/{prefix.rstrip('/')}/*/xl.meta"
         out = self.t.run(s, f"set -- {pattern}; if [ -e \"$1\" ]; then echo $#; else echo 0; fi", timeout=120)
         return int(out.stdout.strip() or 0)
+
+    def object_bytes(self, prefix):
+        """(server, drive index, object, bytes of its files) on the drives this configuration uses."""
+        rows = []
+        for s in self.nodes:
+            for i, d in enumerate(s.data_dirs(self.per_node)):
+                base = f"{d}/{self.settings['bucket']}/{prefix.rstrip('/')}"
+                totals = {}
+                for size, path in self.file_sizes(s, base):
+                    name = path[len(base) + 1:].split("/")[0]
+                    totals[name] = totals.get(name, 0) + size
+                rows.extend((s.name, i, name, totals[name]) for name in sorted(totals))
+        return rows
 
     def drop_caches(self):
         """Drop the page cache on every server of this configuration. Returns False if not possible."""

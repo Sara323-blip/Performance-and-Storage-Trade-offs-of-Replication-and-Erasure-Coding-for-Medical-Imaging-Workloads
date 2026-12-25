@@ -63,7 +63,8 @@ DICOM identifiers, so the files are identical on every machine. Their checksums 
 9. **E2, degraded reads.**
 10. **E4, concurrency and object size.**
 11. **Healing.**
-12. **Summaries and zip.**
+12. **Repeat test for the failed runs.**
+13. **Summaries and zip.**
 
 ## E1: main campaign (5 rounds)
 
@@ -120,6 +121,18 @@ On a fresh cluster with the data uploaded:
 
 Replication is not included, because its copies are made by the client, not by MinIO.
 
+## Repeat test for the failed runs (10 repetitions of EC 4+2 and EC 7+3)
+
+Two runs of the conference study were excluded: one had failed reads and less data on disk than expected,
+the other had more data than expected. The cause could not be found from what was saved. This stage repeats
+the start of those runs. No request is retried.
+1. A fresh cluster is started and the data is uploaded.
+2. The bytes of every object on every drive are measured 2 s after the upload, 30 s after it, and after
+   the reads.
+3. Every object is read once through every server.
+
+Error codes of failed requests are saved in every experiment (`errors.csv`), and the server logs are kept.
+
 ## Rules that protect the results
 
 - Every run starts with empty drives and a fresh cluster.
@@ -142,7 +155,16 @@ results/<run>/
   e2/<config>/rep<k>/             failure_reads.csv failure_summary.csv trace.jsonl ...
   e4/<config>/<size>/rep<k>/      read_c1.csv read_c4.csv read_c16.csv ...
   healing/<config>/rep<k>/        healing.json healing_timeline.csv healing_info.jsonl ...
+  repeat/<config>/rep<k>/         repeat.json upload.csv disk.csv read_all.csv errors.csv (if any) ...
   summaries/                      e1_summary.csv e1_table_x.tex e2_failure_summary.csv e4_summary.csv healing_summary.csv
+                                  repeat_summary.csv
+```
+
+## Significance tests (after the run)
+
+On the computer that analyses the results (needs `scipy`):
+```bash
+python -m bench.significance results/<run>
 ```
 
 ## Runtime: native or Docker

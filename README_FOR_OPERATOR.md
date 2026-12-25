@@ -87,7 +87,7 @@ Do these steps once. Replace `bench` with the user name you will use, and the ad
    ```
    If it ends with `ALL DONE`, the setup works. If it stops, read the message, fix the problem and run
    the same command again.
-2. **Full run (about 10 to 12 hours, best overnight):**
+2. **Full run (about 11 to 13 hours, best overnight):**
    ```bash
    ./run_everything.sh --new
    ```
