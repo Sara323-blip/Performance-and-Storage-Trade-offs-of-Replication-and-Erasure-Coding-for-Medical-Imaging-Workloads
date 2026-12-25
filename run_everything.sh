@@ -7,7 +7,7 @@
 #   ./run_everything.sh --retry-failed  continue and try failed tasks again (their old files are kept)
 #   ./run_everything.sh --no-sudo       servers have no passwordless sudo (skips cold reads and network failures)
 #   ./run_everything.sh --dry-run       test the whole package on this computer with Docker containers
-#   ./run_everything.sh --hosts FILE    use another hosts file (default: hosts.yaml)
+#   ./run_everything.sh --hosts FILE    use another hosts file (default: hosts.yaml; k8s/hosts.k8s.yaml in the client pod)
 #
 # At the end it prints the path of one zip file. Send that zip back.
 set -euo pipefail
@@ -56,7 +56,11 @@ else
     echo "missing $HOSTS: copy hosts.example.yaml to $HOSTS and fill in your machines"; exit 2
   fi
   RUNTIME=$($PY -c "import sys,yaml;print((yaml.safe_load(open(sys.argv[1])) or {}).get('minio_runtime','native'))" "$HOSTS")
-  if [ "$RUNTIME" = docker ]; then
+  TRANSPORT=$($PY -c "import sys,yaml;print((yaml.safe_load(open(sys.argv[1])) or {}).get('transport','ssh'))" "$HOSTS")
+  if [ "$TRANSPORT" = k8s ]; then
+    # Kubernetes: MinIO and mc are in the images (k8s/); the client pod has mc on its PATH
+    command -v mc >/dev/null || { echo "k8s: mc is not on the PATH of the client"; exit 2; }
+  elif [ "$RUNTIME" = docker ]; then
     # MinIO runs in Docker on the servers (pulled from the image pinned in configs.json); the client only needs mc
     if [ ! -x tools/bin/mc ]; then
       tools/get_binaries.sh --mc-only
@@ -68,8 +72,10 @@ fi
 export PATH="$PWD/tools/bin:$PATH"
 
 # --- run id: continue the unfinished run unless --new
-mkdir -p results
-MARK=results/CURRENT_RUN$([ $DRY = 1 ] && echo _DRY || true)
+# MB_RESULTS: folder for the runs (default results/; the k3s client pod uses a hostPath folder)
+R=${MB_RESULTS:-results}
+mkdir -p "$R"
+MARK=$R/CURRENT_RUN$([ $DRY = 1 ] && echo _DRY || true)
 if [ $NEW = 1 ] || [ ! -f "$MARK" ]; then
   RUN_ID=$(date +%Y%m%d-%H%M%S)$([ $DRY = 1 ] && echo -dryrun || true)$([ $QUICK = 1 ] && [ $DRY = 0 ] && echo -quick || true)
   echo "$RUN_ID" > "$MARK"
@@ -80,7 +86,7 @@ else
 fi
 
 set +e
-$PY -m bench.journal --hosts "$HOSTS" --run-id "$RUN_ID" ${ARGS[@]+"${ARGS[@]}"} 2>&1 | tee -a "results/$RUN_ID.console.log"
+$PY -m bench.journal --hosts "$HOSTS" --run-id "$RUN_ID" --results-root "$R" ${ARGS[@]+"${ARGS[@]}"} 2>&1 | tee -a "$R/$RUN_ID.console.log"
 STATUS=${PIPESTATUS[0]}
 set -e
 
@@ -89,12 +95,12 @@ if [ $DRY = 1 ]; then
 fi
 
 case $STATUS in
-  0) mv "$MARK" "results/LAST_RUN$([ $DRY = 1 ] && echo _DRY || true)"
-     echo; echo "ALL DONE. Send this file back: results/$RUN_ID.zip" ;;
-  1) echo; echo "Finished, but some tasks failed (see results/$RUN_ID/incidents.log)."
-     echo "Send results/$RUN_ID.zip anyway. To try the failed tasks again: ./run_everything.sh --retry-failed" ;;
+  0) mv "$MARK" "$R/LAST_RUN$([ $DRY = 1 ] && echo _DRY || true)"
+     echo; echo "ALL DONE. Send this file back: $R/$RUN_ID.zip" ;;
+  1) echo; echo "Finished, but some tasks failed (see $R/$RUN_ID/incidents.log)."
+     echo "Send $R/$RUN_ID.zip anyway. To try the failed tasks again: ./run_everything.sh --retry-failed" ;;
   2) echo; echo "STOPPED before the end (see the message above). Fix the problem and run the same command again." ;;
-  3) echo; echo "STOPPED by an unexpected error. Send results/$RUN_ID.console.log and results/$RUN_ID/incidents.log." ;;
+  3) echo; echo "STOPPED by an unexpected error. Send $R/$RUN_ID.console.log and $R/$RUN_ID/incidents.log." ;;
   *) echo; echo "Interrupted. Run the same command again to continue where it stopped." ;;
 esac
 exit "$STATUS"

@@ -145,3 +145,31 @@ rm -rf /mnt/disk*/minio-bench-data ~/minio-bench
 | `Docker does not work for user ...` | **(Docker only)** Step 5: install Docker and add the user to the `docker` group, then log in again. |
 | `Docker runs ..., but Linux is needed` | **(Docker only)** Use Docker Engine on Linux, not Docker Desktop. |
 | `no MinIO binary for ...` | The client could not download MinIO. Check internet access on the client, then run `tools/get_binaries.sh`. |
+
+## Appendix: run on a Kubernetes (k3s) cluster
+
+The `k8s/` folder runs the same campaign on a Kubernetes cluster instead of separate machines. Each server
+is a pod, and the client is a pod. The client reaches the server pods with `kubectl exec` (`transport: k8s`).
+
+| Item | Value |
+|---|---|
+| Server pods | 7 Deployments `mb-node1`..`mb-node7` in namespace `minio-bench`. They alternate between the nodes, so every configuration uses more than one node. |
+| Drives | 2 hostPath folders per server pod, mounted at `/data1` and `/data2` |
+| Privileges | `NET_ADMIN` only. The network failure test runs. The cold reads are skipped, because a pod cannot drop the page cache of the node. |
+| Client pod | `mb-client`. It runs `kubectl`, the benchmark code and `mc`. Results go to a hostPath folder (`/results` in the pod). |
+
+Steps:
+1. Commit the code. Then run `k8s/build_and_import.sh`. It builds both images with podman and copies them to the nodes.
+2. On each node, run `sudo k3s ctr images import ~/minio-bench-images-<tag>.tar`.
+3. Run `kubectl apply -f k8s/out/manifests.yaml`. Wait until all 8 pods are Ready.
+4. Start the run in the client pod:
+   ```bash
+   kubectl -n minio-bench exec deploy/mb-client -- sh -c \
+     'MB_RESULTS=/results nohup ./run_everything.sh --hosts k8s/hosts.k8s.yaml --quick --new > /results/nohup.log 2>&1 &'
+   ```
+5. Copy the results with `kubectl cp minio-bench/<client pod>:/results/<run>.zip results/k3s-<run>.zip`.
+6. Run `k8s/cleanup.sh` to remove the namespace and the hostPath folders.
+
+Results of a k8s run show `transport: k8s` in `preflight.json`. Do not mix them with results from separate machines.
+Limits: several server pods share one node, so they share its CPU, network card and disk. The pod network adds
+overhead. A failure of a whole node is not tested.

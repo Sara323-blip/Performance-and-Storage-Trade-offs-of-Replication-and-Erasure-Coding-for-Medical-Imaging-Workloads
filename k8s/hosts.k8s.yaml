@@ -1,0 +1,22 @@
+# Hosts file for the k3s run. The client pod (k8s/manifests) uses it: ./run_everything.sh --hosts k8s/hosts.k8s.yaml
+# Each server is a pod with label mb-server=<name>; `address` is its headless Service. The pods alternate between
+# the nodes (odd: t495, even: beelink), so every configuration (the first N servers) uses both nodes.
+transport: k8s
+namespace: minio-bench
+minio_runtime: native
+workdir: /var/minio-bench
+minio_bin: /usr/local/bin/minio
+minio_port: 9000
+console_port: 9001
+
+client:
+  name: client
+
+servers:
+  - {name: node1, address: mb-node1, drives: [/data1, /data2]}
+  - {name: node2, address: mb-node2, drives: [/data1, /data2]}
+  - {name: node3, address: mb-node3, drives: [/data1, /data2]}
+  - {name: node4, address: mb-node4, drives: [/data1, /data2]}
+  - {name: node5, address: mb-node5, drives: [/data1, /data2]}
+  - {name: node6, address: mb-node6, drives: [/data1, /data2]}
+  - {name: node7, address: mb-node7, drives: [/data1, /data2]}
