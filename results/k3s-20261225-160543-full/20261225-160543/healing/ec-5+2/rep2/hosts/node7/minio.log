@@ -1,0 +1,224 @@
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node3:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node3:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Unable to use the drive http://mb-node3:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 543.911543ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 386.928562ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3123
+INFO: All MinIO sub-systems initialized successfully in 6.683243ms
+INFO: IAM load(startup) finished. (duration: 9.03687ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.55:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.55:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 6 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Exiting on signal: TERMINATED
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node3:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+
+API: SYSTEM.storage
+Time: 01:29:36 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:36 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 205.045996ms (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:36 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:36 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 2.647478291s (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:39 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:39 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 2.137488501s (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:41 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:41 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 3.305803812s (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:44 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:44 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 1.115911034s (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:45 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: saving pool.bin for pool index 0 failed with: Storage resources are insufficient for the write operation .minio.sys/pool.bin (*errors.errorString)
+      11: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+      10: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       9: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:470:cmd.poolMeta.save()
+       8: github.com/chainguard-forks/minio/cmd/erasure-server-pool-decom.go:511:cmd.(*erasureServerPools).Init()
+       7: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:209:cmd.newErasureServerPools.func5()
+       6: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:208:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+
+API: SYSTEM.storage
+Time: 01:29:45 UTC 12/26/2026
+DeploymentID: 7f377aa7-8912-481c-9da6-3f02ebfef376
+Error: Unable to initialize backend: Storage resources are insufficient for the write operation .minio.sys/pool.bin, retrying in 2.805252744s (*fmt.wrapError)
+       7: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       6: github.com/chainguard-forks/minio/cmd/logging.go:160:cmd.storageLogIf()
+       5: github.com/chainguard-forks/minio/cmd/erasure-server-pool.go:216:cmd.newErasureServerPools()
+       4: github.com/chainguard-forks/minio/cmd/server-main.go:1345:cmd.newObjectLayer()
+       3: github.com/chainguard-forks/minio/cmd/server-main.go:1089:cmd.serverMain.func12()
+       2: github.com/chainguard-forks/minio/cmd/server-main.go:567:cmd.bootstrapTrace()
+       1: github.com/chainguard-forks/minio/cmd/server-main.go:1087:cmd.serverMain()
+Healing drive 'http://mb-node7:9000/data1/minio-bench-data' - 'mc admin heal alias/ --verbose' to check the current status.
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3072
+INFO: All MinIO sub-systems initialized successfully in 22.719307ms
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.55:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.55:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 6 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: IAM load(startup) finished. (duration: 8.18646ms)
+Healing drive 'http://mb-node7:9000/data1/minio-bench-data' - 'mc admin heal alias/ --verbose' to check the current status.
+Healing drive '/data1/minio-bench-data' - use 4 parallel workers.
+Healing of drive '/data1/minio-bench-data' is finished (healed: 100, skipped: 0).

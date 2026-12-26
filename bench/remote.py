@@ -2,6 +2,7 @@
 
 SSHTransport    real machines: ssh/scp with a shared connection per server (fast repeated commands).
 DockerTransport dry run on one computer: each "machine" is a Docker container; commands use docker exec.
+K8sTransport    Kubernetes (k3s): each "machine" is a pod; commands use kubectl exec (see k8s/).
 
 Both offer the same methods, so the rest of the code does not care which one is used. Things that need
 root on a real machine (dropping the page cache, blocking the network with iptables) go through `sudo -n`,
@@ -135,5 +136,85 @@ class DockerTransport:
         self.run(server, stray_sweep_cmd(self.hosts.minio_port), check=False, timeout=60)
 
 
+class K8sTransport:
+    """Each server is a pod with label mb-server=<name> in hosts.namespace (see k8s/manifests.yaml).
+
+    The pod runs `sleep infinity`; MinIO is started and stopped inside it, as on a real machine. The pods have
+    the NET_ADMIN capability, so iptables works in the pod's own network namespace without sudo. The page
+    cache belongs to the node and cannot be dropped from an unprivileged pod."""
+    kind = "k8s"
+
+    def __init__(self, hosts):
+        self.hosts = hosts
+        self.ns = hosts.namespace
+        self.container = hosts.k8s_container
+        self._pods = {}
+
+    def _kubectl(self, *args):
+        return ["kubectl", "-n", self.ns, *args]
+
+    def pod(self, server, refresh=False):
+        if refresh or server.name not in self._pods:
+            out = _run(self._kubectl("get", "pods", "-l", f"mb-server={server.name}",
+                                     "--field-selector=status.phase=Running",
+                                     "-o", "jsonpath={.items[*].metadata.name}"), 60, True,
+                       f"find the pod of {server.name}")
+            names = out.stdout.split()
+            if len(names) != 1:
+                raise RemoteError(f"{server.name}: expected 1 running pod with label mb-server={server.name}, "
+                                  f"found {len(names)}")
+            self._pods[server.name] = names[0]
+        return self._pods[server.name]
+
+    def exec_cmd(self, server, cmd, refresh=False):
+        return self._kubectl("exec", self.pod(server, refresh), "-c", self.container, "--", "sh", "-c", cmd)
+
+    def run(self, server, cmd, timeout=120, check=True):
+        what = f"{server.name}: {cmd[:120]}"
+        try:
+            return _run(self.exec_cmd(server, cmd), timeout, check, what)
+        except RemoteError as e:
+            if "NotFound" not in str(e) and "not found" not in str(e):
+                raise
+            # the pod was replaced (for example rescheduled): find it again once
+            return _run(self.exec_cmd(server, cmd, refresh=True), timeout, check, what)
+
+    def put(self, server, local, remote, timeout=600):
+        self.run(server, f"mkdir -p {shlex.quote(os.path.dirname(remote.rstrip('/')) or '/')}")
+        return _run(self._kubectl("cp", "-c", self.container, local, f"{self.pod(server)}:{remote}"), timeout, True,
+                    f"copy {local} to {server.name}")
+
+    def get(self, server, remote, local, timeout=600, check=True):
+        return _run(self._kubectl("cp", "-c", self.container, f"{self.pod(server)}:{remote}", local), timeout, check,
+                    f"copy {remote} from {server.name}")
+
+    def can_sudo(self, server):
+        return False
+
+    def can_netdrop(self, server):
+        return self.run(server, "iptables -L INPUT -n > /dev/null", check=False, timeout=30).returncode == 0
+
+    def can_drop_caches(self, server):
+        """True in a privileged pod: there /proc/sys is writable."""
+        return self.run(server, "test -w /proc/sys/vm/drop_caches", check=False, timeout=30).returncode == 0
+
+    def drop_caches(self, server):
+        # drop_caches is not namespaced: it drops the page cache of the whole node.
+        r = self.run(server, "sync && echo 3 > /proc/sys/vm/drop_caches", check=False, timeout=120)
+        if r.returncode != 0:
+            raise NotSupported("the page cache of the node cannot be dropped from an unprivileged pod (k8s)")
+
+    def netdrop(self, server, port, on):
+        """Block (on=True) or unblock all incoming TCP traffic to the MinIO port of the pod."""
+        rule = f"INPUT -p tcp --dport {port} -j DROP"
+        if on:
+            self.run(server, f"iptables -I {rule}")
+        else:
+            self.run(server, f"while iptables -C {rule} 2>/dev/null; do iptables -D {rule}; done")
+
+    def kill_stray(self, server):
+        self.run(server, stray_sweep_cmd(self.hosts.minio_port), check=False, timeout=60)
+
+
 def make_transport(hosts):
-    return SSHTransport(hosts) if hosts.transport == "ssh" else DockerTransport(hosts)
+    return {"ssh": SSHTransport, "docker": DockerTransport, "k8s": K8sTransport}[hosts.transport](hosts)

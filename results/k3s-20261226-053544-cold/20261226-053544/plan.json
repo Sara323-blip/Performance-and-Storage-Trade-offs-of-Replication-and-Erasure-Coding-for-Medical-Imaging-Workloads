@@ -1,0 +1,611 @@
+{
+ "seed": 2027,
+ "quick": false,
+ "configs": [
+  "ec-4+2",
+  "ec-5+2",
+  "ec10-8+2",
+  "ec10-7+3",
+  "ec10-6+4",
+  "repl-3"
+ ],
+ "skipped_configs": {},
+ "e1": [
+  {
+   "config": "ec10-8+2",
+   "rep": 1,
+   "position": 1
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 1,
+   "position": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 1,
+   "position": 3
+  },
+  {
+   "config": "repl-3",
+   "rep": 1,
+   "position": 4
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 1,
+   "position": 5
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 1,
+   "position": 6
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 2,
+   "position": 1
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 2,
+   "position": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 2,
+   "position": 3
+  },
+  {
+   "config": "repl-3",
+   "rep": 2,
+   "position": 4
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 2,
+   "position": 5
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 2,
+   "position": 6
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 3,
+   "position": 1
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 3,
+   "position": 2
+  },
+  {
+   "config": "repl-3",
+   "rep": 3,
+   "position": 3
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 3,
+   "position": 4
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 3,
+   "position": 5
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 3,
+   "position": 6
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 4,
+   "position": 1
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 4,
+   "position": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 4,
+   "position": 3
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 4,
+   "position": 4
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 4,
+   "position": 5
+  },
+  {
+   "config": "repl-3",
+   "rep": 4,
+   "position": 6
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 5,
+   "position": 1
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 5,
+   "position": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 5,
+   "position": 3
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 5,
+   "position": 4
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 5,
+   "position": 5
+  },
+  {
+   "config": "repl-3",
+   "rep": 5,
+   "position": 6
+  }
+ ],
+ "e2": [
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "rep": 2
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 1
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 1
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 1
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 2
+  },
+  {
+   "config": "repl-3",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 2
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 1
+  }
+ ],
+ "e4": [
+  {
+   "config": "repl-3",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec-5+2",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec-5+2",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-5+2",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-5+2",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-4+2",
+   "size": "0.5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "repl-3",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "ec-5+2",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-5+2",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-5+2",
+   "size": "50MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-5+2",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "size": "0.5MB",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "50MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-5+2",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "5MB",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "size": "50MB",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "size": "5MB",
+   "rep": 1
+  }
+ ],
+ "healing": [
+  {
+   "config": "ec-5+2",
+   "rep": 2
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  },
+  {
+   "config": "ec10-8+2",
+   "rep": 1
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 2
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 1
+  },
+  {
+   "config": "ec10-6+4",
+   "rep": 2
+  },
+  {
+   "config": "ec-5+2",
+   "rep": 1
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 2
+  }
+ ],
+ "repeat": [
+  {
+   "config": "ec-4+2",
+   "rep": 6
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 9
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 7
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 10
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 5
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 8
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 10
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 3
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 4
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 4
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 1
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 6
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 2
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 7
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 5
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 8
+  },
+  {
+   "config": "ec10-7+3",
+   "rep": 9
+  }
+ ]
+}

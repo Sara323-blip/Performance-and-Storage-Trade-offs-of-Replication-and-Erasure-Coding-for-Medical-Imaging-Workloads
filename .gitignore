@@ -11,3 +11,4 @@ hosts.yaml
 results/CURRENT_RUN*
 results/LAST_RUN*
 results/2*
+k8s/out/

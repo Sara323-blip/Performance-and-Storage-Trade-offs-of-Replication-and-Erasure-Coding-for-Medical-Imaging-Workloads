@@ -1,0 +1,9 @@
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE      NOMINATED NODE   READINESS GATES
+mb-node2-548cbf4857-tr6rm    1/1     Running   0          51s   10.42.1.37   beelink   <none>           <none>
+mb-node4-78bbf77f75-wppvc    1/1     Running   0          50s   10.42.1.39   beelink   <none>           <none>
+mb-node6-86c48d65b5-4jtzj    1/1     Running   0          50s   10.42.1.38   beelink   <none>           <none>
+mb-node3-7bb8d57b64-nxtr5    1/1     Running   0          51s   10.42.0.53   t495      <none>           <none>
+mb-node1-bc8db4f8b-qc4g2     1/1     Running   0          51s   10.42.0.52   t495      <none>           <none>
+mb-node5-5cdd86bf54-xzqgq    1/1     Running   0          50s   10.42.0.54   t495      <none>           <none>
+mb-client-8457598597-fd987   1/1     Running   0          50s   10.42.1.40   beelink   <none>           <none>
+mb-node7-8bcbf77cb-kvm9v     1/1     Running   0          50s   10.42.0.55   t495      <none>           <none>

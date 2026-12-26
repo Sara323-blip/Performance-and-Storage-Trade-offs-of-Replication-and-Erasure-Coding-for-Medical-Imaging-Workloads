@@ -1,0 +1,10 @@
+.venv
+datasets
+dicom_files
+results/2*
+results/CURRENT_RUN*
+results/LAST_RUN*
+results/k3s-*
+k8s/out
+tools/bin/linux-arm64
+hosts.yaml

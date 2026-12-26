@@ -1,0 +1,141 @@
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3526
+INFO: All MinIO sub-systems initialized successfully in 18.388151ms
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: IAM load(startup) finished. (duration: 2.305616ms)
+INFO: Exiting on signal: TERMINATED
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3510
+INFO: All MinIO sub-systems initialized successfully in 8.380314ms
+INFO: IAM load(startup) finished. (duration: 12.39007ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 19:59:30 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node2:9000: dial tcp 10.42.1.37:9000: connect: connection refused (*net.OpError) Sleeping 1.088s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+INFO: Exiting on signal: TERMINATED
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3506
+INFO: All MinIO sub-systems initialized successfully in 7.030135ms
+INFO: IAM load(startup) finished. (duration: 8.412234ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3502
+INFO: All MinIO sub-systems initialized successfully in 8.016929ms
+INFO: IAM load(startup) finished. (duration: 11.776234ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 20:08:21 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node2:9000: dial tcp 10.42.1.37:9000: connect: connection refused (*net.OpError) Sleeping 1.92s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3508
+INFO: All MinIO sub-systems initialized successfully in 4.553056ms
+INFO: IAM load(startup) finished. (duration: 10.684049ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 20:27:27 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: host http://mb-node2:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 20:27:27 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: host http://mb-node2:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 20:27:29 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node2:9000: dial tcp 10.42.1.37:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()

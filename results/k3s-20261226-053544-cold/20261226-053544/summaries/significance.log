@@ -1,0 +1,32 @@
+Repetitions per configuration: ec-4+2=5, ec-5+2=5, ec10-8+2=5, ec10-7+3=5, ec10-6+4=5, repl-3=5
+read_mean         ec-4+2      +3.92 ms [+3.55, +4.28]  g=+14.4  p_holm=0.0000
+read_mean         ec-5+2      +4.01 ms [+3.66, +4.37]  g=+16.0  p_holm=0.0000
+read_mean         ec10-8+2    +4.05 ms [+3.52, +4.58]  g=+10.4  p_holm=0.0000
+read_mean         ec10-7+3    +4.31 ms [+3.96, +4.66]  g=+18.9  p_holm=0.0000
+read_mean         ec10-6+4    +5.04 ms [+4.70, +5.39]  g=+21.2  p_holm=0.0000
+read_mean         all EC configurations, Welch ANOVA p=0.0000
+read_p95          ec-4+2      +3.43 ms [+2.76, +4.10]  g=+6.8  p_holm=0.0000
+read_p95          ec-5+2      +4.18 ms [+2.71, +5.66]  g=+4.1  p_holm=0.0012
+read_p95          ec10-8+2    +4.56 ms [+2.38, +6.74]  g=+3.1  p_holm=0.0034
+read_p95          ec10-7+3    +4.33 ms [+3.66, +4.99]  g=+8.7  p_holm=0.0000
+read_p95          ec10-6+4    +5.93 ms [+5.01, +6.85]  g=+8.6  p_holm=0.0000
+read_p95          all EC configurations, Welch ANOVA p=0.0018
+read_cold_mean    ec-4+2      +3.38 ms [+2.79, +3.97]  g=+7.8  p_holm=0.0000
+read_cold_mean    ec-5+2      +3.09 ms [+2.52, +3.67]  g=+8.2  p_holm=0.0001
+read_cold_mean    ec10-8+2    +3.87 ms [+3.24, +4.49]  g=+8.2  p_holm=0.0000
+read_cold_mean    ec10-7+3    +4.33 ms [+3.76, +4.90]  g=+10.8  p_holm=0.0000
+read_cold_mean    ec10-6+4    +4.46 ms [+3.89, +5.03]  g=+11.8  p_holm=0.0000
+read_cold_mean    all EC configurations, Welch ANOVA p=0.0000
+mixed_read_mean   ec-4+2      +3.81 ms [+3.73, +3.89]  g=+64.7  p_holm=0.0000
+mixed_read_mean   ec-5+2      +3.83 ms [+3.74, +3.91]  g=+61.9  p_holm=0.0000
+mixed_read_mean   ec10-8+2    +3.57 ms [+3.50, +3.65]  g=+66.6  p_holm=0.0000
+mixed_read_mean   ec10-7+3    +3.98 ms [+3.90, +4.05]  g=+79.5  p_holm=0.0000
+mixed_read_mean   ec10-6+4    +4.52 ms [+4.45, +4.60]  g=+91.9  p_holm=0.0000
+mixed_read_mean   all EC configurations, Welch ANOVA p=0.0000
+mixed_write_mean  ec-4+2      -1.89 ms [-2.06, -1.72]  g=-16.0  p_holm=0.0000
+mixed_write_mean  ec-5+2      -7.10 ms [-7.36, -6.84]  g=-41.2  p_holm=0.0000
+mixed_write_mean  ec10-8+2    -7.31 ms [-8.01, -6.62]  g=-16.5  p_holm=0.0000
+mixed_write_mean  ec10-7+3    -7.39 ms [-7.53, -7.25]  g=-74.8  p_holm=0.0000
+mixed_write_mean  ec10-6+4    -6.90 ms [-7.02, -6.78]  g=-78.8  p_holm=0.0000
+mixed_write_mean  all EC configurations, Welch ANOVA p=0.0000
+written: results/k3s-20261226-053544/20261226-053544/summaries/significance.csv and table_sig.tex

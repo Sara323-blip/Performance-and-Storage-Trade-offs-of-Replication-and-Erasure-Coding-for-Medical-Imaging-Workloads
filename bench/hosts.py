@@ -25,7 +25,7 @@ class Server:
 
 @dataclass
 class Hosts:
-    transport: str                          # "ssh" (real machines) or "docker" (dry run on one computer)
+    transport: str                          # "ssh" (real machines), "docker" (dry run) or "k8s" (pods, see k8s/)
     user: str
     ssh_key: str
     ssh_port: int
@@ -42,6 +42,10 @@ class Hosts:
                                             # in a Docker container on every server (real machines only)
     docker_image: str = ""                  # image for runtime "docker"; empty = the image pinned in configs.json
     container_name: str = "mb-minio"        # name of the MinIO container on every server (runtime "docker")
+    namespace: str = ""                     # transport "k8s": namespace of the server pods
+    k8s_container: str = "server"           # transport "k8s": container name in the server pods
+    minio_release: str = ""                 # expected MinIO version if it differs from journal.json (k8s images)
+    minio_source: str = ""                  # where that MinIO build comes from (recorded in preflight.json)
 
     def server_url(self, s):
         return s.client_url or f"http://{s.address}:{self.minio_port}"
@@ -63,8 +67,8 @@ def load_hosts(path):
     with open(path) as f:
         raw = yaml.safe_load(f) or {}
     transport = raw.get("transport", "ssh")
-    if transport not in ("ssh", "docker"):
-        raise ValueError(f"{path}: transport must be 'ssh' or 'docker', not {transport!r}")
+    if transport not in ("ssh", "docker", "k8s"):
+        raise ValueError(f"{path}: transport must be 'ssh', 'docker' or 'k8s', not {transport!r}")
     workdir = raw.get("workdir", "~/minio-bench")
     h = Hosts(
         transport=transport,
@@ -81,7 +85,13 @@ def load_hosts(path):
         path=os.path.abspath(path),
         runtime=str(raw.get("minio_runtime", "native")),
         docker_image=str(raw.get("docker_image", "")),
+        namespace=str(raw.get("namespace", "")),
+        k8s_container=str(raw.get("k8s_container", "server")),
+        minio_release=str(raw.get("minio_release", "")),
+        minio_source=str(raw.get("minio_source", "")),
     )
+    if transport == "k8s" and not _SAFE_NAME.match(h.namespace):
+        raise ValueError(f"{path}: transport k8s needs 'namespace'")
     if h.runtime not in ("native", "docker"):
         raise ValueError(f"{path}: minio_runtime must be 'native' or 'docker', not {h.runtime!r}")
     if h.runtime == "docker" and transport != "ssh":

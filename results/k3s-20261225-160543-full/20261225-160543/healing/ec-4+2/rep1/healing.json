@@ -1,0 +1,10 @@
+{
+ "victim": "node3",
+ "drive": "/data1",
+ "objects": 100,
+ "objects_before_wipe": 100,
+ "seconds_to_complete": 12.81,
+ "completed": true,
+ "timeout_sec": 1800,
+ "measure": "time from restart until every object has xl.meta on the wiped drive"
+}

@@ -1,0 +1,25 @@
+PING mb-node3.minio-bench.svc.cluster.local (10.42.0.53) 56(84) bytes of data.
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=1 ttl=62 time=0.503 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=2 ttl=62 time=0.316 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=3 ttl=62 time=0.511 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=4 ttl=62 time=1.20 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=5 ttl=62 time=0.963 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=6 ttl=62 time=1.26 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=7 ttl=62 time=0.528 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=8 ttl=62 time=0.948 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=9 ttl=62 time=0.366 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=10 ttl=62 time=0.441 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=11 ttl=62 time=0.895 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=12 ttl=62 time=0.994 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=13 ttl=62 time=0.243 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=14 ttl=62 time=0.326 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=15 ttl=62 time=0.456 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=16 ttl=62 time=0.411 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=17 ttl=62 time=0.421 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=18 ttl=62 time=0.431 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=19 ttl=62 time=0.441 ms
+64 bytes from 10-42-0-53.mb-node3.minio-bench.svc.cluster.local (10.42.0.53): icmp_seq=20 ttl=62 time=0.321 ms
+
+--- mb-node3.minio-bench.svc.cluster.local ping statistics ---
+20 packets transmitted, 20 received, 0% packet loss, time 3847ms
+rtt min/avg/max/mdev = 0.243/0.598/1.255/0.307 ms

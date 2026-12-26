@@ -116,7 +116,7 @@ class Campaign:
         if os.path.exists(self.state_path):
             with open(self.state_path) as f:
                 self.state = json.load(f)
-        self.caps = {"sudo": False}
+        self.caps = {"sudo": False, "netdrop": False, "drop_caches": False}
         self.skipped_configs = {}
 
     # -- logging and state ---------------------------------------------------------------------
@@ -364,9 +364,10 @@ class Campaign:
 
                 with ph("healthy"):
                     one_pass("none", 0, "aware", cl.urls(), False)
-                methods = [m for m in e2["methods"] if m != "netdrop" or self.caps["sudo"] or self.t.kind == "docker"]
+                methods = [m for m in e2["methods"] if m != "netdrop" or self.caps["sudo"] or self.caps["netdrop"]
+                           or self.t.kind == "docker"]
                 if len(methods) < len(e2["methods"]):
-                    meta["netdrop"] = "skipped: no sudo for iptables"
+                    meta["netdrop"] = "skipped: iptables not available (no sudo or no NET_ADMIN)"
                 rng.shuffle(methods)
                 for method in methods:
                     for down in e2["down_counts"]:
@@ -538,6 +539,8 @@ class Campaign:
     def stage_preflight(self):
         rep = {"time": datetime.datetime.now().isoformat(timespec="seconds"), "transport": self.t.kind,
                "minio_runtime": self.hosts.runtime,
+               "minio_release": self.hosts.minio_release or self.j["minio_release"],
+               "minio_source": self.hosts.minio_source or None,
                "docker_image": self.hosts.docker_image if self.hosts.runtime == "docker" else None,
                "client": {"platform": platform.platform(), "python": sys.version.split()[0]}, "servers": {}}
         problems, warnings = [], []
@@ -554,6 +557,7 @@ class Campaign:
         if self.t.kind == "ssh" and sys.platform != "linux":
             warnings.append("client: not Linux; client resources will not be sampled")
         sudo_all = True
+        netdrop_all = drop_all = True
         for s in self.hosts.servers:
             r = {}
             try:
@@ -606,7 +610,27 @@ class Campaign:
                     if not r[tool]:
                         (warnings if tool != "iptables" else problems).append(
                             f"{s.name}: `{tool}` is not installed (see README_FOR_OPERATOR.md)")
+            if self.t.kind == "k8s":
+                r["pod"] = self.t.pod(s)
+                ok = self.t.can_netdrop(s)
+                r["iptables_net_admin"] = ok
+                netdrop_all &= ok
+                if not ok:
+                    problems.append(f"{s.name}: iptables does not work in pod {r['pod']} (NET_ADMIN capability "
+                                    "missing? see k8s/manifests.yaml)")
+                ok = self.t.can_drop_caches(s)
+                r["drop_caches"] = ok
+                drop_all &= ok
+                for tool in ("iperf3", "fio"):
+                    if not self.t.run(s, f"command -v {tool}", check=False).stdout.strip():
+                        warnings.append(f"{s.name}: `{tool}` is not in the server image")
             rep["servers"][s.name] = r
+        if self.t.kind == "k8s":
+            self.caps["netdrop"] = netdrop_all
+            self.caps["drop_caches"] = drop_all
+            if not drop_all:
+                warnings.append("k8s: the server pods are not privileged; the page cache cannot be dropped and "
+                                "cold reads are skipped (see k8s/make_manifests.py --privileged)")
         if self.t.kind == "ssh":
             self.caps["sudo"] = sudo_all
             if not sudo_all:
@@ -631,7 +655,7 @@ class Campaign:
         self.log(f"pre-flight check passed ({len(self.hosts.servers)} servers, transport {self.t.kind})")
 
     def stage_install(self):
-        want = self.j["minio_release"]
+        want = self.hosts.minio_release or self.j["minio_release"]
         for s in self.hosts.servers:
             self.t.run(s, f"mkdir -p {self.hosts.workdir}/bin {self.hosts.workdir}/logs {self.hosts.workdir}/samples")
             for script in ("sampler.sh", "hwinfo.sh"):
@@ -645,7 +669,7 @@ class Campaign:
                 wrapper = f"#!/bin/sh\nexec docker run --rm --entrypoint minio {img} \"$@\"\n"
                 self.t.run(s, f"printf '%s' {shlex.quote(wrapper)} > {self.hosts.minio_bin} && "
                               f"chmod +x {self.hosts.minio_bin}")
-            elif self.t.kind == "ssh":
+            elif self.t.kind == "ssh":   # (k8s: MinIO and mc are in the server image)
                 arch = self.t.run(s, "uname -m").stdout.strip()
                 folder = {"x86_64": "linux-amd64", "aarch64": "linux-arm64"}.get(arch)
                 src = os.path.join(ROOT, "tools", "bin", folder or "missing")
@@ -672,12 +696,20 @@ class Campaign:
                              capture_output=True, text=True)
         with open(os.path.join(out_dir, "client.txt"), "w") as f:
             f.write(out.stdout)
+        if self.t.kind == "k8s":
+            for name, args in (("k8s_pods.txt", ["get", "pods", "-o", "wide"]),
+                               ("k8s_pods.yaml", ["get", "pods", "-o", "yaml"]),
+                               ("k8s_nodes.txt", ["get", "nodes", "-o", "wide"]),
+                               ("k8s_nodes_describe.txt", ["describe", "nodes"])):
+                k = subprocess.run(["kubectl", "-n", self.hosts.namespace, *args], capture_output=True, text=True)
+                with open(os.path.join(out_dir, name), "w") as f:
+                    f.write(k.stdout + k.stderr)
         self.log(f"  hardware records in {out_dir}")
 
     def stage_baseline(self):
         out_dir = os.path.join(self.run_dir, "baseline")
         os.makedirs(out_dir, exist_ok=True)
-        if self.t.kind != "ssh":
+        if self.t.kind not in ("ssh", "k8s"):
             with open(os.path.join(out_dir, "SKIPPED.txt"), "w") as f:
                 f.write("dry run: no network or disk baseline\n")
             self.log("  baseline skipped (dry run)")
@@ -909,6 +941,7 @@ def main():
     ap.add_argument("--quick", action="store_true", help="short version of every experiment")
     ap.add_argument("--stages", nargs="+", choices=STAGES, help="run only these stages (preflight always runs)")
     ap.add_argument("--retry-failed", action="store_true", help="try failed tasks again (old files are kept)")
+    ap.add_argument("--results-root", help="folder for the run folders (default: results/)")
     ap.add_argument("--no-sudo", action="store_true", help="servers have no passwordless sudo: skip the cold read "
                                                            "and the network failure method")
     args = ap.parse_args()

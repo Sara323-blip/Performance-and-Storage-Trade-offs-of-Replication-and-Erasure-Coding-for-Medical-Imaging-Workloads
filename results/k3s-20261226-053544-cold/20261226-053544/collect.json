@@ -1,0 +1,9 @@
+{
+ "run_id": "20261226-053544",
+ "collected": "2026-12-26T07:26:31",
+ "git_commit": "a56961f96cbac9b4b6b9b6ac94732d69ad9bb1fb",
+ "git_branch": "k3s-transport",
+ "git_uncommitted": "",
+ "done": 32,
+ "failed": []
+}

@@ -1,0 +1,32 @@
+hostname: mb-node4-78bbf77f75-wppvc
+kernel: Linux 6.12.118+deb13-amd64
+arch: x86_64
+os: "Debian GNU/Linux 13 (trixie)"
+cpu_model: AMD Ryzen 7 5800H with Radeon Graphics
+cpu_cores: 16
+mem_total: 29695232 kB
+minio_version: minio version RELEASE.2026-12-21T00-09-29Z (commit-id=5202b624ab7ae8aea72f1eb8ec60040f5a176ab4)
+mc_version: mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+python: Python 3.13.5
+docker: 
+docker_server: 
+docker_storage_driver: 
+clock_sync: 
+--- disks (lsblk) ---
+NAME    MODEL                                      SIZE ROTA TYPE TRAN
+sda     00FYYZ-01UL1B2                             1.8T    1 disk usb
+sdb     T001-3MC101                               14.6T    1 disk usb
+sdc     EFAX-68B2RN1                               1.8T    1 disk usb
+nvme0n1 CT500P3PSSD8                             465.8G    0 disk nvme
+--- data drive /data1 ---
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4 ext4  355G   94G  243G  28% /data1
+/dev/nvme0n1p4[/minio-bench/node4/disk1] ext4 rw,relatime
+--- data drive /data2 ---
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4 ext4  355G   94G  243G  28% /data2
+/dev/nvme0n1p4[/minio-bench/node4/disk2] ext4 rw,relatime
+--- network ---
+nic eth0 speed_mbps=10000 mtu=1450 state=up
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if47        UP             10.42.1.39/24 fe80::28be:23ff:fe22:8e20/64 

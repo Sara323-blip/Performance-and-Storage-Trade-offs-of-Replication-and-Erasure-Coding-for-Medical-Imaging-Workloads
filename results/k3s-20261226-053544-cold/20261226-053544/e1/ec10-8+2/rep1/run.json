@@ -1,0 +1,29 @@
+{
+ "config": "ec10-8+2",
+ "servers": [
+  "node1",
+  "node2",
+  "node3",
+  "node4",
+  "node5"
+ ],
+ "drives_per_server": 2,
+ "urls": [
+  "http://mb-node1:9000",
+  "http://mb-node2:9000",
+  "http://mb-node3:9000",
+  "http://mb-node4:9000",
+  "http://mb-node5:9000"
+ ],
+ "started": "2026-12-26T05:35:51",
+ "sampling": true,
+ "ready_sec": 4.1,
+ "round": 1,
+ "position": 1,
+ "campaign_index": 1,
+ "campaign_runs": 30,
+ "rep": 1,
+ "dataset": "0.5MB-n100-s0",
+ "cold_read": "done: every object read once after the page cache was dropped",
+ "ended": "2026-12-26T05:37:50"
+}

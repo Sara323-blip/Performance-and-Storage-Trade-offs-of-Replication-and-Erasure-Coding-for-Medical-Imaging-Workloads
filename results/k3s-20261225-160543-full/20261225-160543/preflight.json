@@ -1,0 +1,65 @@
+{
+ "time": "2026-12-25T16:05:43",
+ "transport": "k8s",
+ "minio_runtime": "native",
+ "minio_release": "RELEASE.2026-12-21T00-09-29Z",
+ "minio_source": "cgr.dev/chainguard/minio@sha256:5c811a8c8f15acb94880f795e5544b76ef25f83f091327d13be73709b016cf4f (mc from cgr.dev/chainguard/minio-client@sha256:6bca8665beeac562caf45207060372e49e24b60a94eded2107d78a10345852c3)",
+ "docker_image": null,
+ "client": {
+  "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "mc": "mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)"
+ },
+ "servers": {
+  "node1": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.092,
+   "pod": "mb-node1-bc8db4f8b-qc4g2",
+   "iptables_net_admin": true
+  },
+  "node2": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.066,
+   "pod": "mb-node2-548cbf4857-tr6rm",
+   "iptables_net_admin": true
+  },
+  "node3": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.094,
+   "pod": "mb-node3-7bb8d57b64-nxtr5",
+   "iptables_net_admin": true
+  },
+  "node4": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.072,
+   "pod": "mb-node4-78bbf77f75-wppvc",
+   "iptables_net_admin": true
+  },
+  "node5": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.093,
+   "pod": "mb-node5-5cdd86bf54-xzqgq",
+   "iptables_net_admin": true
+  },
+  "node6": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.074,
+   "pod": "mb-node6-86c48d65b5-4jtzj",
+   "iptables_net_admin": true
+  },
+  "node7": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.098,
+   "pod": "mb-node7-8bcbf77cb-kvm9v",
+   "iptables_net_admin": true
+  }
+ },
+ "problems": [],
+ "warnings": [
+  "k8s: the page cache cannot be dropped from a pod; cold reads are skipped"
+ ],
+ "caps": {
+  "sudo": false,
+  "netdrop": true
+ }
+}

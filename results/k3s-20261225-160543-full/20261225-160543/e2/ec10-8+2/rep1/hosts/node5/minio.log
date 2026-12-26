@@ -1,0 +1,222 @@
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for the first server to format the drives (elapsed 2s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2338
+INFO: All MinIO sub-systems initialized successfully in 7.366872ms
+INFO: IAM load(startup) finished. (duration: 9.537893ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Exiting on signal: TERMINATED
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 461.760579ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 694.756536ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2312
+INFO: All MinIO sub-systems initialized successfully in 7.441537ms
+INFO: IAM load(startup) finished. (duration: 7.970935ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.peers
+Time: 19:18:42 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+Error: Drive: http://mb-node4:9000/data2/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node4:9000/data2/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.peers
+Time: 19:18:42 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+Error: Drive: http://mb-node4:9000/data1/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node4:9000/data1/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+INFO: Exiting on signal: TERMINATED
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 156.319685ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 439.310241ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2312
+INFO: All MinIO sub-systems initialized successfully in 6.956912ms
+INFO: IAM load(startup) finished. (duration: 8.368409ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 856.004203ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2310
+INFO: All MinIO sub-systems initialized successfully in 7.501118ms
+INFO: IAM load(startup) finished. (duration: 14.481077ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2311
+INFO: All MinIO sub-systems initialized successfully in 7.81338ms
+INFO: IAM load(startup) finished. (duration: 15.747726ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 19:20:25 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+RequestID: 18F495637A32D37D
+RemoteHost: 10.42.1.0
+Host: mb-node5:9000
+Error: host http://mb-node2:9000 last pong too old (20.001s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 19:20:25 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+RequestID: 18F495637B043DF1
+RemoteHost: 10.42.1.0
+Host: mb-node5:9000
+Error: host http://mb-node2:9000 last pong too old (20s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 19:20:26 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+RequestID: 18F49563B2DA6515
+RemoteHost: 10.42.1.0
+Host: mb-node5:9000
+Error: host http://mb-node4:9000 last pong too old (20s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 19:20:27 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+RequestID: 18F49563D8F5C336
+RemoteHost: 10.42.1.0
+Host: mb-node5:9000
+Error: host http://mb-node4:9000 last pong too old (20s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 19:30:58 UTC 12/25/2026
+DeploymentID: 7681a487-6ed1-49f6-a918-f8e191f258e7
+RequestID: 18F495F6D1EDA787
+RemoteHost: 10.42.1.0
+Host: mb-node5:9000
+Error: host http://mb-node4:9000 last pong too old (20.001s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()

@@ -1,0 +1,6 @@
+machine,phase,seconds,samples,cpu_pct,iowait_pct,mem_used_mb,net_rx_mbs,net_tx_mbs,disk_read_mbs,disk_write_mbs,minio_cpu_pct
+client,upload,3.01,4,5.608,0.98,4656.595,0.071,16.82,16.911,16.478,
+client,read,2.01,3,4.696,0.126,4869.444,52.979,0.149,13.775,0.233,
+client,drop_caches,2.01,3,4.407,0.372,4890.014,12.601,0.057,16.077,0.758,
+client,read_cold,1.01,2,3.694,0.626,4876.688,41.734,0.123,32.679,0.143,
+client,mixed,64.24,65,4.79,0.661,5053.424,28.488,12.641,1.313,12.029,

@@ -1,0 +1,1140 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:24Z"
+    generateName: mb-node2-548cbf4857-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node2
+      pod-template-hash: 548cbf4857
+    name: mb-node2-548cbf4857-tr6rm
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node2-548cbf4857
+      uid: 5ec3722a-a66e-4b6d-909b-ca510154d4a5
+    resourceVersion: "101346150"
+    uid: 842e4275-6366-44a0-ad8c-feb55d02c291
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j9zf7
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: beelink
+    nodeSelector:
+      kubernetes.io/hostname: beelink
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /home/minio-bench/node2/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /home/minio-bench/node2/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-j9zf7
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://bc031baa7f971d0e7e04ccefc6f57ff87d02833cdf143f273c7708fd4872486b
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.142
+    hostIPs:
+    - ip: 192.168.1.142
+    phase: Running
+    podIP: 10.42.1.37
+    podIPs:
+    - ip: 10.42.1.37
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:25Z"
+    generateName: mb-node4-78bbf77f75-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node4
+      pod-template-hash: 78bbf77f75
+    name: mb-node4-78bbf77f75-wppvc
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node4-78bbf77f75
+      uid: dfd5348b-18c0-45b4-a874-703821578187
+    resourceVersion: "101346156"
+    uid: e6eac58f-5b8b-4f8d-a790-ea5cbb2d3f1c
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j5dt5
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: beelink
+    nodeSelector:
+      kubernetes.io/hostname: beelink
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /home/minio-bench/node4/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /home/minio-bench/node4/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-j5dt5
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://528504d5b15c4a7f56b364da0af54b70b07a3dfe5c59c660dca0aad7aaf9430f
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.142
+    hostIPs:
+    - ip: 192.168.1.142
+    phase: Running
+    podIP: 10.42.1.39
+    podIPs:
+    - ip: 10.42.1.39
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:25Z"
+    generateName: mb-node6-86c48d65b5-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node6
+      pod-template-hash: 86c48d65b5
+    name: mb-node6-86c48d65b5-4jtzj
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node6-86c48d65b5
+      uid: d8325004-1a1f-4552-878c-1783ba5aca33
+    resourceVersion: "101346163"
+    uid: 4afd934c-455a-4184-b9b7-7a2b40b23fb7
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8sqj2
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: beelink
+    nodeSelector:
+      kubernetes.io/hostname: beelink
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /home/minio-bench/node6/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /home/minio-bench/node6/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-8sqj2
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://0b7bc03c141ece5ccde9dbb0245004d34b4efcb015b2249f81e47d32f0f924b6
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.142
+    hostIPs:
+    - ip: 192.168.1.142
+    phase: Running
+    podIP: 10.42.1.38
+    podIPs:
+    - ip: 10.42.1.38
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:24Z"
+    generateName: mb-node3-7bb8d57b64-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node3
+      pod-template-hash: 7bb8d57b64
+    name: mb-node3-7bb8d57b64-nxtr5
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node3-7bb8d57b64
+      uid: dd9d6243-a36e-4d84-b528-0434f34b8326
+    resourceVersion: "101346166"
+    uid: b8358beb-229a-45ca-b916-1d3c7d19f705
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-rmnll
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: t495
+    nodeSelector:
+      kubernetes.io/hostname: t495
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/lib/minio-bench/node3/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /var/lib/minio-bench/node3/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-rmnll
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://33418e5b063ad73dcaaf4ae0c6d86207e3186650d1b537b5eeccadee0b7be309
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.42
+    hostIPs:
+    - ip: 192.168.1.42
+    phase: Running
+    podIP: 10.42.0.53
+    podIPs:
+    - ip: 10.42.0.53
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:24Z"
+    generateName: mb-node1-bc8db4f8b-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node1
+      pod-template-hash: bc8db4f8b
+    name: mb-node1-bc8db4f8b-qc4g2
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node1-bc8db4f8b
+      uid: 03d634a9-934c-4192-8f40-5c197e8b2e59
+    resourceVersion: "101346169"
+    uid: c8d34fc3-8fec-4cb2-a6be-7a616d87555f
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-q46pw
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: t495
+    nodeSelector:
+      kubernetes.io/hostname: t495
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/lib/minio-bench/node1/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /var/lib/minio-bench/node1/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-q46pw
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://c74b60df289f87d37d6f7b6ab05989143dfacd1bc86c618e9d05ac09cdff8924
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.42
+    hostIPs:
+    - ip: 192.168.1.42
+    phase: Running
+    podIP: 10.42.0.52
+    podIPs:
+    - ip: 10.42.0.52
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:25Z"
+    generateName: mb-node5-5cdd86bf54-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node5
+      pod-template-hash: 5cdd86bf54
+    name: mb-node5-5cdd86bf54-xzqgq
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node5-5cdd86bf54
+      uid: d40a760c-a7b3-4efe-8507-49ccaf6c9067
+    resourceVersion: "101346174"
+    uid: 3eec50db-8cbc-4d0c-a522-0865386e9fc1
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zv4vd
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: t495
+    nodeSelector:
+      kubernetes.io/hostname: t495
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/lib/minio-bench/node5/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /var/lib/minio-bench/node5/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-zv4vd
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://328b64a16f086f3d879141e285a5f5e905f9bdc5228ba57cedb30a3aa44f4d63
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:25Z"
+    hostIP: 192.168.1.42
+    hostIPs:
+    - ip: 192.168.1.42
+    phase: Running
+    podIP: 10.42.0.54
+    podIPs:
+    - ip: 10.42.0.54
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:25Z"
+    generateName: mb-client-8457598597-
+    labels:
+      app: minio-bench
+      mb-role: client
+      pod-template-hash: "8457598597"
+    name: mb-client-8457598597-fd987
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-client-8457598597
+      uid: d164168a-200e-4cce-ac35-7078a91facb6
+    resourceVersion: "101346200"
+    uid: 89f15de6-4182-4ff9-8dcd-b79a5c7d3d19
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-client:784dfe3
+      imagePullPolicy: Never
+      name: client
+      resources:
+        requests:
+          cpu: "1"
+          memory: 2Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /results
+        name: results
+      - mountPath: /app/datasets
+        name: datasets
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-klvrn
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: beelink
+    nodeSelector:
+      kubernetes.io/hostname: beelink
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: mb-client
+    serviceAccountName: mb-client
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /home/minio-bench/client/results
+        type: DirectoryOrCreate
+      name: results
+    - hostPath:
+        path: /home/minio-bench/client/datasets
+        type: DirectoryOrCreate
+      name: datasets
+    - name: kube-api-access-klvrn
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://a23c16894a69095a28f246eb066029526d39feecfcce8323fa642450d9ffab6c
+      image: localhost/minio-bench-client:784dfe3
+      imageID: sha256:bfc5f3de43e2a84b7b84b73174c536c937d8f13959a388e912a74b4dbfedeb64
+      lastState: {}
+      name: client
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:26Z"
+    hostIP: 192.168.1.142
+    hostIPs:
+    - ip: 192.168.1.142
+    phase: Running
+    podIP: 10.42.1.40
+    podIPs:
+    - ip: 10.42.1.40
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-12-25T14:34:25Z"
+    generateName: mb-node7-8bcbf77cb-
+    labels:
+      app: minio-bench
+      mb-role: server
+      mb-server: node7
+      pod-template-hash: 8bcbf77cb
+    name: mb-node7-8bcbf77cb-kvm9v
+    namespace: minio-bench
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mb-node7-8bcbf77cb
+      uid: 00fff277-abd8-4b0e-87d6-7ffd01fc0b20
+    resourceVersion: "101346204"
+    uid: 2a8091b7-5f42-4116-823c-05590bb5dee5
+  spec:
+    containers:
+    - command:
+      - sleep
+      - infinity
+      image: localhost/minio-bench-server:784dfe3
+      imagePullPolicy: Never
+      name: server
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /data1
+        name: disk1
+      - mountPath: /data2
+        name: disk2
+      - mountPath: /var/minio-bench
+        name: work
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-n85bl
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: false
+    nodeName: t495
+    nodeSelector:
+      kubernetes.io/hostname: t495
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 5
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - hostPath:
+        path: /var/lib/minio-bench/node7/disk1
+        type: DirectoryOrCreate
+      name: disk1
+    - hostPath:
+        path: /var/lib/minio-bench/node7/disk2
+        type: DirectoryOrCreate
+      name: disk2
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-n85bl
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-12-25T14:34:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://e57e57666dd339ae08052718ec71de9881e72052b30f5d84228dffd43c256639
+      image: localhost/minio-bench-server:784dfe3
+      imageID: sha256:25c929e9fc3da058f832aa0d74e40207dcd089031e54eff7b28e3f062ca74940
+      lastState: {}
+      name: server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-12-25T14:34:26Z"
+    hostIP: 192.168.1.42
+    hostIPs:
+    - ip: 192.168.1.42
+    phase: Running
+    podIP: 10.42.0.55
+    podIPs:
+    - ip: 10.42.0.55
+    qosClass: Burstable
+    startTime: "2026-12-25T14:34:25Z"
+kind: List
+metadata:
+  resourceVersion: ""

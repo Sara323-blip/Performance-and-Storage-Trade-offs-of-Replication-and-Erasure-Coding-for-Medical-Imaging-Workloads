@@ -1,0 +1,29 @@
+hostname: mb-node5-5cdd86bf54-xzqgq
+kernel: Linux 6.12.118+deb13-amd64
+arch: x86_64
+os: "Debian GNU/Linux 13 (trixie)"
+cpu_model: AMD Ryzen 5 PRO 3500U w/ Radeon Vega Mobile Gfx
+cpu_cores: 8
+mem_total: 38892276 kB
+minio_version: minio version RELEASE.2026-12-21T00-09-29Z (commit-id=5202b624ab7ae8aea72f1eb8ec60040f5a176ab4)
+mc_version: mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+python: Python 3.13.5
+docker: 
+docker_server: 
+docker_storage_driver: 
+clock_sync: 
+--- disks (lsblk) ---
+NAME    MODEL                                      SIZE ROTA TYPE TRAN
+nvme0n1 SAMSUNG MZVLB512HBJQ-000L7               476.9G    0 disk nvme
+--- data drive /data1 ---
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3 ext4   92G   53G   35G  61% /data1
+/dev/nvme0n1p3[/var/lib/minio-bench/node5/disk1] ext4 rw,relatime,errors=remount-ro
+--- data drive /data2 ---
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3 ext4   92G   53G   35G  61% /data2
+/dev/nvme0n1p3[/var/lib/minio-bench/node5/disk2] ext4 rw,relatime,errors=remount-ro
+--- network ---
+nic eth0 speed_mbps=10000 mtu=1450 state=up
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if61        UP             10.42.0.54/24 fe80::2c86:95ff:feff:6dd5/64 

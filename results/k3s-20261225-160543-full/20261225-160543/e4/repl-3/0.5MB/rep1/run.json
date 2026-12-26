@@ -1,0 +1,26 @@
+{
+ "config": "repl-3",
+ "servers": [
+  "node1",
+  "node2",
+  "node3"
+ ],
+ "drives_per_server": 1,
+ "urls": [
+  "http://mb-node1:9000",
+  "http://mb-node2:9000",
+  "http://mb-node3:9000"
+ ],
+ "started": "2026-12-25T23:42:20",
+ "sampling": true,
+ "ready_sec": 2.1,
+ "rep": 1,
+ "size": "0.5MB",
+ "dataset": "0.5MB-n100-s0",
+ "concurrency_order": [
+  16,
+  1,
+  4
+ ],
+ "ended": "2026-12-25T23:42:51"
+}
