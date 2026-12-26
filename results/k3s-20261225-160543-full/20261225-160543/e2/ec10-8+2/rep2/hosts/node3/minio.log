@@ -1,0 +1,2409 @@
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2346
+INFO: All MinIO sub-systems initialized successfully in 8.957093ms
+INFO: IAM load(startup) finished. (duration: 17.4665ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0079.dcm)
+Time: 22:01:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+RequestID: 18F49E2FE9CF8CC0
+RemoteHost: 10.42.1.0
+Host: mb-node3:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/e,b,Z,N,E cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node5:9000 offline temporarily; caused by Get "http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=e49cd069-16ca-4b67-a177-2672bb10ee0a&fp=dicom%2Fimage_0079.dcm&vol=dicom-images": dial tcp 10.42.0.54:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.074596826s
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.988920224s
+
+API: SYSTEM.grid
+Time: 22:01:22 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: connect: connection refused (*net.OpError) Sleeping 1.361s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0041.dcm)
+Time: 22:02:28 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+RequestID: 18F49E3FCBFFC35E
+RemoteHost: 10.42.1.0
+Host: mb-node3:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/e,b,Z,N,E cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node4:9000 offline temporarily; caused by Get "http://mb-node4:9000/minio/storage/data1/minio-bench-data/v63/rxl?did=b4c83271-c88e-4481-a174-9c8256e5ae84&fp=dicom%2Fimage_0041.dcm&vol=dicom-images": dial tcp 10.42.1.39:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 783.576556ms
+Client 'http://mb-node4:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 853.576299ms
+Client 'http://mb-node4:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 949.924974ms
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.040231062s
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.059202093s
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.52731364s
+Client 'http://mb-node4:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 823.587787ms
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 906.057767ms
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 945.083828ms
+Client 'http://mb-node4:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.989719634s
+
+API: SYSTEM.grid
+Time: 22:11:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: host http://mb-node4:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:11:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: host http://mb-node4:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:12:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:13:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:31 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:33 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:35 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:37 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:39 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:41 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:43 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:45 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:47 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:49 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:51 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:53 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:55 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:57 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:14:59 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:01 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:03 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:05 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:07 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:09 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:11 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:13 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:15 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:17 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:19 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:21 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:23 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:25 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:27 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 22:15:29 UTC 12/25/2026
+DeploymentID: 25b148e4-f01c-4b3f-bf67-6abfdfe99483
+Error: grid: http://mb-node3:9000 re-connecting to http://mb-node4:9000: dial tcp 10.42.1.39:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()

@@ -1,0 +1,42 @@
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Waiting for all MinIO sub-systems to be initialized.. possible cause (Unable to initialize config system: Storage resources are insufficient for the write operation .minio.sys/config/config.json)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3533
+INFO: All MinIO sub-systems initialized successfully in 4.742980665s
+INFO: IAM load(startup) finished. (duration: 4.177391ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Exiting on signal: TERMINATED
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3526
+INFO: All MinIO sub-systems initialized successfully in 4.568227ms
+INFO: IAM load(startup) finished. (duration: 7.828312ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.53:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.53:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+Healing drive 'http://mb-node3:9000/data1/minio-bench-data' - 'mc admin heal alias/ --verbose' to check the current status.
+Healing drive '/data1/minio-bench-data' - use 4 parallel workers.
+Healing of drive '/data1/minio-bench-data' is finished (healed: 20, skipped: 0).

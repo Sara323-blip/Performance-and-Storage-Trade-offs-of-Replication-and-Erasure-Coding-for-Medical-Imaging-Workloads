@@ -1,0 +1,37 @@
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node7:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node6:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node7:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2360
+INFO: All MinIO sub-systems initialized successfully in 7.595378ms
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.1.37:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.1.37:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 6 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: IAM load(startup) finished. (duration: 10.22929ms)
+
+API: SYSTEM.grid
+Time: 01:55:42 UTC 12/26/2026
+DeploymentID: 3db7635f-563f-499f-80ee-b2c8af745ebe
+Error: grid: http://mb-node2:9000 re-connecting to http://mb-node7:9000: dial tcp 10.42.0.55:9000: connect: connection refused (*net.OpError) Sleeping 1.137s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()

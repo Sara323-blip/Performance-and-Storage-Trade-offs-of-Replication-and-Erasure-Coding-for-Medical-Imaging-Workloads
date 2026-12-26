@@ -1,0 +1,45 @@
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2704
+INFO: All MinIO sub-systems initialized successfully in 16.921736ms
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.1.37:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.1.37:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: IAM load(startup) finished. (duration: 2.930578ms)
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0010.dcm)
+Time: 14:57:02 UTC 12/25/2026
+DeploymentID: a4ff3e10-a875-4574-929c-4516cb8b5d12
+RequestID: 18F48708AC73B643
+RemoteHost: 10.42.1.40
+Host: mb-node2:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/N,Z,e,E,b cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node3:9000 offline temporarily; caused by Get "http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=e0958059-8413-49e5-8f51-a09dc8a76059&fp=dicom%2Fimage_0010.dcm&vol=dicom-images": dial tcp 10.42.0.53:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+Client 'http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.232618971s
+Client 'http://mb-node3:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.329438974s
+Client 'http://mb-node3:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 866.51472ms
+Client 'http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.480779197s

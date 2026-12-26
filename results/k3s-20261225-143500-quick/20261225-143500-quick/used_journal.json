@@ -1,0 +1,76 @@
+{
+  "_about": "Settings of the journal campaign on separate machines (bench/journal.py). Configurations, bucket, credentials and the ICCA workloads come from configs.json. 'quick' replaces values for smoke tests and dry runs.",
+  "seed": 2027,
+  "minio_release": "RELEASE.2025-09-07T16-13-09Z",
+  "mc_release": "RELEASE.2025-08-13T08-35-41Z",
+  "sampler_interval_sec": 1,
+  "configs": ["ec-4+2", "ec-5+2", "ec10-8+2", "ec10-7+3", "ec10-6+4", "repl-3"],
+
+  "datasets": {
+    "0.5MB": {"rows": 512, "cols": 512, "count": 100, "seed": 0},
+    "5MB": {"rows": 1600, "cols": 1600, "count": 100, "seed": 0},
+    "50MB": {"rows": 5000, "cols": 5000, "count": 20, "seed": 0}
+  },
+  "default_dataset": "0.5MB",
+
+  "e1": {
+    "_about": "Main campaign: the ICCA procedure in rounds; each round runs every configuration once in a new random order. Adds resource sampling and a cold read pass after the page cache is dropped.",
+    "rounds": 5,
+    "cold_read": true
+  },
+
+  "e2": {
+    "_about": "Degraded reads. For each failure method and number of failed servers: reads through the surviving servers (client told which are down, as in ICCA) and, for down_counts_unaware, reads through all servers with fallback (client not told). Every read is logged with its attempts and errors.",
+    "repetitions": 2,
+    "methods": ["stop", "kill", "netdrop"],
+    "down_counts": [1, 2],
+    "down_counts_unaware": [1],
+    "reads": 30,
+    "settle_sec": 5,
+    "recovery_timeout_sec": 300
+  },
+
+  "e4": {
+    "_about": "Concurrency and object size: one fresh cluster per (configuration, size), then read-only passes at each concurrency.",
+    "repetitions": 3,
+    "sizes": ["0.5MB", "5MB", "50MB"],
+    "concurrency": [1, 4, 16],
+    "reads": {"0.5MB": 200, "5MB": 200, "50MB": 60},
+    "warmup": 20
+  },
+
+  "healing": {
+    "_about": "Wipe the first drive of the last server while it is stopped, restart it, and time until every object has its metadata on that drive again. EC configurations only.",
+    "repetitions": 2,
+    "timeout_sec": 1800,
+    "poll_sec": 2
+  },
+
+  "repeat": {
+    "_about": "Failed runs of the conference study: start a fresh cluster, upload, measure the bytes of every object on every drive (after 2 s, after settle_sec and after reading), and read every object through every server. No retries.",
+    "configs": ["ec-4+2", "ec10-7+3"],
+    "repetitions": 10,
+    "settle_sec": 30
+  },
+
+  "sampler_check": {
+    "_about": "Same configuration twice, without and with resource sampling, to show that sampling does not change the latencies.",
+    "config": "ec10-6+4"
+  },
+
+  "quick": {
+    "configs": ["ec-4+2", "repl-3"],
+    "datasets": {
+      "0.5MB": {"rows": 512, "cols": 512, "count": 20, "seed": 0},
+      "5MB": {"rows": 1600, "cols": 1600, "count": 5, "seed": 0}
+    },
+    "read": {"warmup": 5, "reads": 20},
+    "mixed": {"duration_sec": 10, "warmup_sec": 2},
+    "e1": {"rounds": 1},
+    "e2": {"repetitions": 1, "methods": ["stop", "kill", "netdrop"], "down_counts": [1], "reads": 12},
+    "e4": {"repetitions": 1, "sizes": ["0.5MB", "5MB"], "concurrency": [1, 4], "reads": {"0.5MB": 20, "5MB": 10}, "warmup": 2},
+    "healing": {"repetitions": 1, "timeout_sec": 300},
+    "repeat": {"configs": ["ec-4+2"], "repetitions": 1, "settle_sec": 5},
+    "sampler_check": {"config": "ec-4+2"}
+  }
+}

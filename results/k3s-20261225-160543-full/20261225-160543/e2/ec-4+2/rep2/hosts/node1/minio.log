@@ -1,0 +1,128 @@
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for all other servers to be online to format the drives (elapses 0s)
+
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for all other servers to be online to format the drives (elapses 1s)
+
+INFO: Formatting 1st pool, 1 set(s), 6 drives per set.
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 89.712667ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 3530
+INFO: All MinIO sub-systems initialized successfully in 16.793594ms
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.52:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.52:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 2 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: IAM load(startup) finished. (duration: 3.050759ms)
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0076.dcm)
+Time: 19:59:27 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+RequestID: 18F49789531FDBDE
+RemoteHost: 10.42.1.0
+Host: mb-node1:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/e,b,Z,N,E cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node3:9000 offline temporarily; caused by Get "http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=25fb759a-9c06-4658-9d6e-4c97a35a83df&fp=dicom%2Fimage_0076.dcm&vol=dicom-images": dial tcp 10.42.0.53:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+
+API: SYSTEM.peers
+Time: 19:59:27 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Drive: http://mb-node3:9000/data2/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node3:9000/data2/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.peers
+Time: 19:59:27 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Drive: http://mb-node3:9000/data1/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node3:9000/data1/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+Client 'http://mb-node3:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.809234781s
+Client 'http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.946931468s
+
+API: SYSTEM.internodes
+Time: 19:59:42 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Marking mb-node2:9000 offline temporarily; caused by Get "http://mb-node2:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=83416a22-6d7c-4f0c-b7b7-fc9ef700a481&fp=buckets%2F.background-heal.json&vol=.minio.sys": dial tcp 10.42.1.37:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+
+API: SYSTEM.peers
+Time: 19:59:42 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Drive: http://mb-node2:9000/data2/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node2:9000/data2/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.peers
+Time: 19:59:42 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Drive: http://mb-node2:9000/data1/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node2:9000/data1/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.internal
+Time: 20:05:42 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Operation timed out (cmd.OperationTimedOut)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/cmd/logging.go:116:cmd.internalLogOnceIf()
+       3: github.com/chainguard-forks/minio/cmd/data-scanner.go:124:cmd.readBackgroundHealInfo()
+       2: github.com/chainguard-forks/minio/cmd/data-scanner.go:190:cmd.runDataScanner()
+       1: github.com/chainguard-forks/minio/cmd/data-scanner.go:80:cmd.initDataScanner.func1()
+Client 'http://mb-node2:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 8m26.865532659s
+Client 'http://mb-node2:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 8m36.809551766s
+Client 'http://mb-node3:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 15.234269107s
+Client 'http://mb-node3:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 15.234309685s
+
+API: SYSTEM.tier
+Time: 20:31:22 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Storage resources are insufficient for the read operation .minio.sys/config/tier-config.bin (cmd.InsufficientReadQuorum)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:212:cmd.tierLogIf()
+       1: github.com/chainguard-forks/minio/cmd/tier.go:545:cmd.(*TierConfigMgr).refreshTierConfig()
+
+API: SYSTEM.internal
+Time: 20:31:51 UTC 12/25/2026
+DeploymentID: 5d3c6e3c-1ceb-4bb1-bc9c-d816748fd8a1
+Error: Storage resources are insufficient for the read operation .minio.sys/buckets/dicom-images/.metadata.bin (cmd.InsufficientReadQuorum)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:112:cmd.internalLogIf()
+       1: github.com/chainguard-forks/minio/cmd/bucket-metadata-sys.go:592:cmd.(*BucketMetadataSys).refreshBucketsMetadataLoop()

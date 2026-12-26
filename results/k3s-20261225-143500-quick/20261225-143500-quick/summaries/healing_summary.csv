@@ -1,0 +1,2 @@
+config,rep,victim,drive,objects,objects_before_wipe,seconds_to_complete,completed,timeout_sec,measure
+ec-4+2,rep1,node3,/data1,20,20,12.83,True,300,time from restart until every object has xl.meta on the wiped drive

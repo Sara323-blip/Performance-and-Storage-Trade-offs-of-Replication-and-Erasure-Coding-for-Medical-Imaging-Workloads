@@ -1,0 +1,11 @@
+{
+ "objects": 20,
+ "uploads_failed": 0,
+ "reads": 60,
+ "reads_failed": 0,
+ "errors": "",
+ "overhead_pct_2s": 50.521,
+ "overhead_pct_settled": 50.521,
+ "overhead_pct_after_reads": 50.521,
+ "settle_sec": 5
+}

@@ -1,0 +1,142 @@
+Name:               beelink
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=k3s
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=beelink
+                    kubernetes.io/os=linux
+                    node.kubernetes.io/instance-type=k3s
+                    topology.kubernetes.io/region=us-east-1
+                    topology.kubernetes.io/zone=us-east-1a
+Annotations:        alpha.kubernetes.io/provided-node-ip: 192.168.1.142
+                    flannel.alpha.coreos.com/backend-data: {"VNI":1,"VtepMAC":"36:ae:2f:43:1e:6b"}
+                    flannel.alpha.coreos.com/backend-type: vxlan
+                    flannel.alpha.coreos.com/kube-subnet-manager: true
+                    flannel.alpha.coreos.com/public-ip: 192.168.1.142
+                    k3s.io/hostname: beelink
+                    k3s.io/internal-ip: 192.168.1.142
+                    k3s.io/node-args: ["agent"]
+                    k3s.io/node-config-hash: YQUKCZREKYCZIMUKDVKC3YADBZHYGFC7JHCA3FLY5ZQHNQ3SGTRQ====
+                    k3s.io/node-env:
+                      {"K3S_DATA_DIR":"/var/lib/rancher/k3s/data/3fcd4fcf3ae2ba4d577d4ee08ad7092538cd7a7f0da701efa2a8807d44a25f66","K3S_TOKEN":"********","K3S_U...
+                    node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sat, 27 Apr 2024 17:44:32 +0000
+Taints:             <none>
+Unschedulable:      false
+Lease:              Failed to get lease: leases.coordination.k8s.io "beelink" is forbidden: User "system:serviceaccount:minio-bench:mb-client" cannot get resource "leases" in API group "coordination.k8s.io" in the namespace "kube-node-lease"
+Conditions:
+  Type                 Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----                 ------  -----------------                 ------------------                ------                       -------
+  NetworkUnavailable   False   Mon, 14 Dec 2026 10:37:49 +0000   Mon, 14 Dec 2026 10:37:49 +0000   FlannelIsUp                  Flannel is running on this node
+  MemoryPressure       False   Fri, 25 Dec 2026 16:01:03 +0000   Mon, 14 Dec 2026 10:37:45 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure         False   Fri, 25 Dec 2026 16:01:03 +0000   Mon, 14 Dec 2026 10:37:45 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure          False   Fri, 25 Dec 2026 16:01:03 +0000   Mon, 14 Dec 2026 10:37:45 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready                True    Fri, 25 Dec 2026 16:01:03 +0000   Mon, 14 Dec 2026 10:37:45 +0000   KubeletReady                 kubelet is posting ready status. AppArmor enabled
+Addresses:
+  InternalIP:  192.168.1.142
+  Hostname:    beelink
+Capacity:
+  cpu:                16
+  ephemeral-storage:  47840996Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             29695232Ki
+  pods:               110
+Allocatable:
+  cpu:                16
+  ephemeral-storage:  46539720873
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             29695232Ki
+  pods:               110
+System Info:
+  Machine ID:                 cbf3a016f2c64243852bd0680b8a69ea
+  System UUID:                63c21e00-9955-11ee-8b69-807d131c5c00
+  Boot ID:                    cc37d8ca-98b7-4773-b40d-0d12c431fde5
+  Kernel Version:             6.12.118+deb13-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://1.7.11-k3s2
+  Kubelet Version:            v1.29.3+k3s1
+  Kube-Proxy Version:         v1.29.3+k3s1
+PodCIDR:                      10.42.1.0/24
+PodCIDRs:                     10.42.1.0/24
+ProviderID:                   k3s://beelink
+Pods:                         not authorized
+Events:                       <none>
+
+
+Name:               t495
+Roles:              control-plane,master
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=k3s
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=t495
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=true
+                    node-role.kubernetes.io/master=true
+                    node.kubernetes.io/instance-type=k3s
+                    topology.kubernetes.io/region=us-east-1
+                    topology.kubernetes.io/zone=us-east-1b
+Annotations:        alpha.kubernetes.io/provided-node-ip: 192.168.1.42
+                    flannel.alpha.coreos.com/backend-data: {"VNI":1,"VtepMAC":"5e:20:c5:38:c5:41"}
+                    flannel.alpha.coreos.com/backend-type: vxlan
+                    flannel.alpha.coreos.com/kube-subnet-manager: true
+                    flannel.alpha.coreos.com/public-ip: 192.168.1.42
+                    k3s.io/hostname: t495
+                    k3s.io/internal-ip: 192.168.1.42
+                    k3s.io/node-args: ["server","--node-ip","192.168.1.42","--flannel-iface","enp4s0","--disable","traefik"]
+                    k3s.io/node-config-hash: 2M3XA7TD4ZLNL43HQXQGYGBJULOFT4C64P42GOH5S5G275NYIK2Q====
+                    k3s.io/node-env:
+                      {"K3S_DATA_DIR":"/var/lib/rancher/k3s/data/3fcd4fcf3ae2ba4d577d4ee08ad7092538cd7a7f0da701efa2a8807d44a25f66","K3S_KUBECONFIG_MODE":"644"}
+                    node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sat, 20 Apr 2024 16:25:39 +0000
+Taints:             <none>
+Unschedulable:      false
+Lease:              Failed to get lease: leases.coordination.k8s.io "t495" is forbidden: User "system:serviceaccount:minio-bench:mb-client" cannot get resource "leases" in API group "coordination.k8s.io" in the namespace "kube-node-lease"
+Conditions:
+  Type                 Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----                 ------  -----------------                 ------------------                ------                       -------
+  NetworkUnavailable   False   Sat, 05 Dec 2026 04:28:40 +0000   Sat, 05 Dec 2026 04:28:40 +0000   FlannelIsUp                  Flannel is running on this node
+  MemoryPressure       False   Fri, 25 Dec 2026 16:01:12 +0000   Sat, 07 Dec 2024 09:39:01 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure         False   Fri, 25 Dec 2026 16:01:12 +0000   Sat, 04 Apr 2026 09:39:10 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure          False   Fri, 25 Dec 2026 16:01:12 +0000   Sat, 07 Dec 2024 09:39:01 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready                True    Fri, 25 Dec 2026 16:01:12 +0000   Sat, 05 Dec 2026 04:27:48 +0000   KubeletReady                 kubelet is posting ready status. AppArmor enabled
+Addresses:
+  InternalIP:  192.168.1.42
+  Hostname:    t495
+Capacity:
+  cpu:                8
+  ephemeral-storage:  96017804Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             38892276Ki
+  pods:               110
+Allocatable:
+  cpu:                8
+  ephemeral-storage:  93406119658
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             38892276Ki
+  pods:               110
+System Info:
+  Machine ID:                 107ca6f01f6d4a97b7c595466fea4a4d
+  System UUID:                183d43cc-2d3c-11b2-a85c-cb2c18019299
+  Boot ID:                    fbfbb61d-c922-4f98-b4d0-ea84dd525c35
+  Kernel Version:             6.12.118+deb13-amd64
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://1.7.11-k3s2
+  Kubelet Version:            v1.29.3+k3s1
+  Kube-Proxy Version:         v1.29.3+k3s1
+PodCIDR:                      10.42.0.0/24
+PodCIDRs:                     10.42.0.0/24
+ProviderID:                   k3s://t495
+Pods:                         not authorized
+Events:                       <none>

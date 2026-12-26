@@ -1,0 +1,861 @@
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for the first server to format the drives (elapsed 1s)
+
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 542.452895ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 467.45102ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2334
+INFO: All MinIO sub-systems initialized successfully in 7.979319ms
+INFO: IAM load(startup) finished. (duration: 13.523803ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+INFO: Exiting on signal: TERMINATED
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node4:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 834.294633ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 2309
+INFO: All MinIO sub-systems initialized successfully in 7.916879ms
+INFO: IAM load(startup) finished. (duration: 8.842357ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.0.54:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.0.54:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+Healing drive 'http://mb-node5:9000/data1/minio-bench-data' - 'mc admin heal alias/ --verbose' to check the current status.
+Healing drive '/data1/minio-bench-data' - use 4 parallel workers.
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0000.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0000.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0002.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0002.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0001.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0001.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0003.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0003.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0004.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0004.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0006.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0006.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0005.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0005.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0007.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0007.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0010.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0010.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0009.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0009.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0008.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0008.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0011.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0011.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0013.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0013.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0012.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0012.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0014.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0014.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0015.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0015.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0017.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0017.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0018.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0018.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0016.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0016.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0019.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0019.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0022.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0022.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0020.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0020.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0021.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0021.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0023.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0023.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0024.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0024.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0025.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0025.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0026.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0026.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0027.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0027.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0028.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0028.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0029.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0029.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0031.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0031.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0030.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0030.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0032.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0032.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0033.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0033.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0034.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0034.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0035.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0035.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0037.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0037.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0038.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0038.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0036.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0036.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0039.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0039.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0040.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0040.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0041.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0041.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0042.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0042.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0043.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0043.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0044.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0044.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0045.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0045.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0047.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0047.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0046.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0046.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0048.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0048.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0049.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0049.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0051.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0051.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0050.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0050.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0055.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0055.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0052.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0052.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0054.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0054.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0053.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0053.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0057.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0057.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0058.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0058.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0059.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0059.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0056.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0056.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0060.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0060.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0061.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0061.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0062.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0062.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0063.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0063.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0064.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0064.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0066.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0066.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0067.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0067.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0065.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0065.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0070.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0070.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0068.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0068.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0069.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0069.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0071.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0071.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0075.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0075.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0072.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0072.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0074.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0074.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0073.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0073.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0076.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0076.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0078.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0078.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0077.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0077.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0079.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0079.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0081.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0081.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0082.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0082.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0080.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0080.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0083.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0083.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0087.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0087.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0085.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0085.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0084.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0084.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0086.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0086.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0089.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0089.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0088.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0088.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0091.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0091.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0090.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0090.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0092.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0092.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0093.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0093.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0094.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0094.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0095.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0095.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0096.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0096.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0097.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0097.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0098.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0098.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+
+API: SYSTEM.healing
+Time: 01:49:24 UTC 12/26/2026
+DeploymentID: 87ac998a-dadc-4129-ae1c-4b975baadd13
+Error: unable to heal object dicom-images/dicom/image_0099.dcm: Storage resources are insufficient for the read operation dicom-images/dicom/image_0099.dcm (*fmt.wrapError)
+       3: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       2: github.com/chainguard-forks/minio/cmd/logging.go:80:cmd.healingLogIf()
+       1: github.com/chainguard-forks/minio/cmd/global-heal.go:487:cmd.(*erasureObjects).healErasureSet.func11()
+Healing of drive '/data1/minio-bench-data' is incomplete, retrying 1st time (healed: 1, skipped: 0, failed: 100).
+Healing drive 'http://mb-node5:9000/data1/minio-bench-data' - 'mc admin heal alias/ --verbose' to check the current status.
+Healing drive '/data1/minio-bench-data' - use 4 parallel workers.
+Healing of drive '/data1/minio-bench-data' is complete, retried 0 times (healed: 101, skipped: 0).

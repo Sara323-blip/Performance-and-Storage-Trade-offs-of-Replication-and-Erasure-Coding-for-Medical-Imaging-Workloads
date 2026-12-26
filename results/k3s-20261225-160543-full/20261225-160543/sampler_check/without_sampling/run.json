@@ -1,0 +1,25 @@
+{
+ "config": "ec10-6+4",
+ "servers": [
+  "node1",
+  "node2",
+  "node3",
+  "node4",
+  "node5"
+ ],
+ "drives_per_server": 2,
+ "urls": [
+  "http://mb-node1:9000",
+  "http://mb-node2:9000",
+  "http://mb-node3:9000",
+  "http://mb-node4:9000",
+  "http://mb-node5:9000"
+ ],
+ "started": "2026-12-25T16:40:29",
+ "sampling": false,
+ "ready_sec": 4.1,
+ "rep": 1,
+ "dataset": "0.5MB-n100-s0",
+ "cold_read": "skipped: page cache could not be dropped",
+ "ended": "2026-12-25T16:42:13"
+}

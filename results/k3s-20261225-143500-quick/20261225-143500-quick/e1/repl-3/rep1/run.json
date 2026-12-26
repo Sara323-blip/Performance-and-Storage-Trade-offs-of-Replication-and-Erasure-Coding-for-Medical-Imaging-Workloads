@@ -1,0 +1,25 @@
+{
+ "config": "repl-3",
+ "servers": [
+  "node1",
+  "node2",
+  "node3"
+ ],
+ "drives_per_server": 1,
+ "urls": [
+  "http://mb-node1:9000",
+  "http://mb-node2:9000",
+  "http://mb-node3:9000"
+ ],
+ "started": "2026-12-25T15:12:53",
+ "sampling": true,
+ "ready_sec": 2.1,
+ "round": 1,
+ "position": 1,
+ "campaign_index": 1,
+ "campaign_runs": 2,
+ "rep": 1,
+ "dataset": "0.5MB-n20-s0",
+ "cold_read": "skipped: page cache could not be dropped",
+ "ended": "2026-12-25T15:13:31"
+}

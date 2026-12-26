@@ -1,0 +1,2 @@
+config,rep,objects,uploads_failed,reads,reads_failed,errors,overhead_pct_2s,overhead_pct_settled,overhead_pct_after_reads,settle_sec
+ec-4+2,rep1,20,0,60,0,,50.521,50.521,50.521,5

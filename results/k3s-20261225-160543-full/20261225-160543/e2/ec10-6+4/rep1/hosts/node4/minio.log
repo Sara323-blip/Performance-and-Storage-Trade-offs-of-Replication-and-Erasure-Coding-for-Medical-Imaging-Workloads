@@ -1,0 +1,270 @@
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node2:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for the first server to format the drives (elapsed 0s)
+
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 1774
+INFO: All MinIO sub-systems initialized successfully in 3.805119ms
+INFO: IAM load(startup) finished. (duration: 2.594825ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.1.39:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.1.39:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 20:58:11 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: grid: http://mb-node4:9000 re-connecting to http://mb-node5:9000: dial tcp 10.42.0.54:9000: connect: connection refused (*net.OpError) Sleeping 1.972s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0018.dcm)
+Time: 20:58:46 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49AC600DD22A0
+RemoteHost: 10.42.1.40
+Host: mb-node4:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/e,b,Z,N,E cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node5:9000 offline temporarily; caused by Get "http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=2476ec32-375c-4812-95bb-5932442265c4&fp=dicom%2Fimage_0018.dcm&vol=dicom-images": dial tcp 10.42.0.54:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.896136597s
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.979979692s
+INFO: Exiting on signal: TERMINATED
+INFO: Unable to use the drive http://mb-node1:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node1:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 1763
+INFO: All MinIO sub-systems initialized successfully in 3.964289ms
+INFO: IAM load(startup) finished. (duration: 3.108428ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.1.39:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.1.39:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 20:59:57 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: grid: http://mb-node4:9000 re-connecting to http://mb-node5:9000: dial tcp 10.42.0.54:9000: connect: connection refused (*net.OpError) Sleeping 1.699s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: GetObject(bucket=dicom-images, object=dicom/image_0088.dcm)
+Time: 21:00:07 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49AD8DFB19AC2
+RemoteHost: 10.42.1.40
+Host: mb-node4:9000
+UserAgent: Boto3/1.45.8 md/Botocore#1.45.8 ua/2.1 os/linux#6.12.118+deb13-amd64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/e,b,Z,N,E cfg/retry-mode#standard Botocore/1.45.8
+Error: Marking mb-node5:9000 offline temporarily; caused by Get "http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63/rxl?did=2476ec32-375c-4812-95bb-5932442265c4&fp=dicom%2Fimage_0088.dcm&vol=dicom-images": dial tcp 10.42.0.54:9000: connect: connection refused (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/rest/client.go:357:rest.(*Client).CallWithHTTPMethod()
+       3: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:183:cmd.(*storageRESTClient).callGet()
+       2: github.com/chainguard-forks/minio/cmd/storage-rest-client.go:598:cmd.(*storageRESTClient).ReadXL()
+       1: github.com/chainguard-forks/minio/cmd/erasure-object.go:758:cmd.erasureObjects.getObjectFileInfo.func1.1()
+Client 'http://mb-node5:9000/minio/storage/data2/minio-bench-data/v63' re-connected in 1.528789249s
+Client 'http://mb-node5:9000/minio/storage/data1/minio-bench-data/v63' re-connected in 1.773600594s
+INFO: Unable to use the drive http://mb-node5:9000/data1/minio-bench-data: drive not found, will be retried
+INFO: Unable to use the drive http://mb-node5:9000/data2/minio-bench-data: drive not found, will be retried
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 1761
+INFO: All MinIO sub-systems initialized successfully in 3.634015ms
+INFO: IAM load(startup) finished. (duration: 4.203205ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: RELEASE.2026-12-21T00-09-29Z (go1.27.5 linux/amd64)
+
+API: http://10.42.1.39:9000  http://127.0.0.1:9000 
+WebUI: http://10.42.1.39:9001 http://127.0.0.1:9001   
+
+Docs: https://docs.min.io
+---------------------------
+WARN: 4 internode peer(s) on other hosts use plaintext http://, so the cluster auth token crosses the network unencrypted. Use https:// endpoints, or set MINIO_INTERNODE_ALLOW_PLAINTEXT=off to refuse plaintext internode connections
+
+API: SYSTEM.grid
+Time: 21:00:47 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: host http://mb-node5:9000 last pong too old (20s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.grid
+Time: 21:00:47 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: host http://mb-node5:9000 last pong too old (20s); disconnecting (*errors.errorString)
+       6: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:722:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: SYSTEM.peers
+Time: 21:00:47 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: Drive: http://mb-node5:9000/data1/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node5:9000/data1/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.peers
+Time: 21:00:47 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: Drive: http://mb-node5:9000/data2/minio-bench-data returned drive not found (*fmt.wrapError)
+       endpoint="http://mb-node5:9000/data2/minio-bench-data"
+       4: github.com/chainguard-forks/minio/internal/logger/logger.go:261:logger.LogAlwaysIf()
+       3: github.com/chainguard-forks/minio/cmd/logging.go:65:cmd.peersLogAlwaysIf()
+       2: github.com/chainguard-forks/minio/cmd/prepare-storage.go:51:cmd.init.func24.func1()
+       1: github.com/chainguard-forks/minio/cmd/erasure-sets.go:231:cmd.(*erasureSets).connectDisks.func2()
+
+API: SYSTEM.grid
+Time: 21:00:49 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+Error: grid: http://mb-node4:9000 re-connecting to http://mb-node5:9000: dial tcp 10.42.0.54:9000: i/o timeout (*net.OpError) Sleeping 0s (3) (*fmt.wrapError)
+       6: github.com/chainguard-forks/minio/internal/logger/logonce.go:118:logger.(*logOnceType).logOnceIf()
+       5: github.com/chainguard-forks/minio/internal/logger/logonce.go:149:logger.LogOnceIf()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:59:grid.gridLogOnceIf()
+       3: github.com/chainguard-forks/minio/internal/grid/connection.go:669:grid.(*Connection).connect.func1()
+       2: github.com/chainguard-forks/minio/internal/grid/connection.go:675:grid.(*Connection).connect()
+       1: github.com/chainguard-forks/minio/internal/grid/connection.go:275:grid.newConnection.func3()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:26 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD398882B1
+RemoteHost: 10.42.0.0
+Host: mb-node4:9000
+Error: host http://mb-node1:9000 last pong too old (30s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:26 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD3DAA58BE
+RemoteHost: 10.42.0.0
+Host: mb-node4:9000
+Error: host http://mb-node1:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:26 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD5F12A5EA
+RemoteHost: 10.42.0.0
+Host: mb-node4:9000
+Error: host http://mb-node3:9000 last pong too old (30s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:26 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD661ABC9F
+RemoteHost: 10.42.1.37
+Host: mb-node4:9000
+Error: host http://mb-node2:9000 last pong too old (30s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:26 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD67CA0E22
+RemoteHost: 10.42.0.0
+Host: mb-node4:9000
+Error: host http://mb-node3:9000 last pong too old (29.999s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()
+
+API: github.com/chainguard-forks/minio/internal/grid.(*Manager).Handler.func1
+Time: 21:09:27 UTC 12/25/2026
+DeploymentID: 4cb505bc-d2c7-4c77-a7a0-727470b1946b
+RequestID: 18F49ADD6F44213E
+RemoteHost: 10.42.1.37
+Host: mb-node4:9000
+Error: host http://mb-node2:9000 last pong too old (30s); disconnecting (*errors.errorString)
+       8: github.com/chainguard-forks/minio/internal/logger/logger.go:271:logger.LogIf()
+       7: github.com/chainguard-forks/minio/internal/grid/connection.go:51:grid.gridLogIf()
+       6: github.com/chainguard-forks/minio/internal/grid/connection.go:1154:grid.(*Connection).writeStream()
+       5: github.com/chainguard-forks/minio/internal/grid/connection.go:936:grid.(*Connection).handleMessages()
+       4: github.com/chainguard-forks/minio/internal/grid/connection.go:824:grid.(*Connection).handleIncoming()
+       3: github.com/chainguard-forks/minio/internal/grid/manager.go:267:grid.(*Manager).IncomingConn()
+       2: github.com/chainguard-forks/minio/internal/grid/manager.go:184:grid.(*Manager).Handler.func1()
+       1: net/http/server.go:2362:http.HandlerFunc.ServeHTTP()

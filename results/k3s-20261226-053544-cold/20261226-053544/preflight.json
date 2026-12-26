@@ -1,0 +1,71 @@
+{
+ "time": "2026-12-26T05:35:44",
+ "transport": "k8s",
+ "minio_runtime": "native",
+ "minio_release": "RELEASE.2026-12-21T00-09-29Z",
+ "minio_source": "cgr.dev/chainguard/minio@sha256:5c811a8c8f15acb94880f795e5544b76ef25f83f091327d13be73709b016cf4f (mc from cgr.dev/chainguard/minio-client@sha256:6bca8665beeac562caf45207060372e49e24b60a94eded2107d78a10345852c3)",
+ "docker_image": null,
+ "client": {
+  "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "mc": "mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)"
+ },
+ "servers": {
+  "node1": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.096,
+   "pod": "mb-node1-5b5d9cffcc-4pxwl",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node2": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.065,
+   "pod": "mb-node2-6bd654c9f6-lgsfk",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node3": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.083,
+   "pod": "mb-node3-56d9fb7b87-xx58m",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node4": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.061,
+   "pod": "mb-node4-b6f87684b-n9psr",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node5": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.104,
+   "pod": "mb-node5-6c797cffd5-d9gr6",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node6": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.061,
+   "pod": "mb-node6-7d4bc65776-sms54",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  },
+  "node7": {
+   "arch": "x86_64",
+   "clock_offset_sec": 0.103,
+   "pod": "mb-node7-77f548fd99-zg6h7",
+   "iptables_net_admin": true,
+   "drop_caches": true
+  }
+ },
+ "problems": [],
+ "warnings": [],
+ "caps": {
+  "sudo": false,
+  "netdrop": true,
+  "drop_caches": true
+ }
+}

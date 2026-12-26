@@ -1,0 +1,11 @@
+i,key,endpoint,ms,ok
+2,dicom/image_0003.dcm,http://mb-node2:9000,64.94669301901013,True
+3,dicom/image_0002.dcm,http://mb-node3:9000,207.73475093301386,True
+4,dicom/image_0003.dcm,http://mb-node1:9000,257.05213006585836,True
+5,dicom/image_0001.dcm,http://mb-node2:9000,82.65177009161562,True
+6,dicom/image_0003.dcm,http://mb-node3:9000,242.89942404720932,True
+7,dicom/image_0004.dcm,http://mb-node1:9000,233.14075300004333,True
+8,dicom/image_0001.dcm,http://mb-node2:9000,87.13743090629578,True
+9,dicom/image_0004.dcm,http://mb-node3:9000,200.92814997769892,True
+10,dicom/image_0004.dcm,http://mb-node1:9000,181.31996097508818,True
+11,dicom/image_0001.dcm,http://mb-node2:9000,79.40223906189203,True

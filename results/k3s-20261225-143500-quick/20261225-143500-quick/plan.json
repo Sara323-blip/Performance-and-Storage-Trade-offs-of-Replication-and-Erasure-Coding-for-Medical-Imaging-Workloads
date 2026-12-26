@@ -1,0 +1,65 @@
+{
+ "seed": 2027,
+ "quick": true,
+ "configs": [
+  "ec-4+2",
+  "repl-3"
+ ],
+ "skipped_configs": {},
+ "e1": [
+  {
+   "config": "repl-3",
+   "rep": 1,
+   "position": 1
+  },
+  {
+   "config": "ec-4+2",
+   "rep": 1,
+   "position": 2
+  }
+ ],
+ "e2": [
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "rep": 1
+  }
+ ],
+ "e4": [
+  {
+   "config": "repl-3",
+   "size": "0.5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-4+2",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "repl-3",
+   "size": "5MB",
+   "rep": 1
+  },
+  {
+   "config": "ec-4+2",
+   "size": "0.5MB",
+   "rep": 1
+  }
+ ],
+ "healing": [
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  }
+ ],
+ "repeat": [
+  {
+   "config": "ec-4+2",
+   "rep": 1
+  }
+ ]
+}

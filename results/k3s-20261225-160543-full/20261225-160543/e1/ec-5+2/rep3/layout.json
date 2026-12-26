@@ -1,0 +1,614 @@
+{
+ "layout": {
+  "backend_type": "Erasure",
+  "online_drives": 7,
+  "offline_drives": 0,
+  "standard_parity": 2,
+  "sets": 1,
+  "drives_per_set": 7
+ },
+ "raw": {
+  "status": "success",
+  "info": {
+   "mode": "online",
+   "deploymentID": "57460848-11f2-4dc6-82ec-3007dfb9857a",
+   "buckets": {
+    "count": 0
+   },
+   "objects": {
+    "count": 0
+   },
+   "versions": {
+    "count": 0
+   },
+   "deletemarkers": {
+    "count": 0
+   },
+   "usage": {
+    "size": 0
+   },
+   "services": {
+    "kms": {},
+    "ldap": {}
+   },
+   "backend": {
+    "backendType": "Erasure",
+    "onlineDisks": 7,
+    "offlineDisks": 0,
+    "standardSCParity": 2,
+    "rrSCParity": 1,
+    "totalSets": [
+     1
+    ],
+    "totalDrivesPerSet": [
+     7
+    ]
+   },
+   "servers": [
+    {
+     "state": "online",
+     "endpoint": "mb-node2:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node2:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "9137f7f3-5da0-4f91-ab34-7f56cf34e0a0",
+       "major": 259,
+       "minor": 4,
+       "totalspace": 361354698752,
+       "usedspace": 102352183296,
+       "availspace": 259002515456,
+       "metrics": {},
+       "used_inodes": 189295,
+       "free_inodes": 23493777,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 1
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 242821120,
+      "TotalAlloc": 285096648,
+      "Mallocs": 287103,
+      "Frees": 138418,
+      "HeapAlloc": 242821120
+     },
+     "go_max_procs": 16,
+     "num_cpu": 16,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.792620525Z",
+      "num_gc": 7,
+      "pause_total": 1019328,
+      "pause": [
+       425650,
+       92731,
+       198768,
+       12324,
+       75277
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.253631152Z",
+       "2026-12-25T17:46:00.217238368Z",
+       "2026-12-25T17:46:00.075203936Z",
+       "2026-12-25T17:46:00.044733692Z",
+       "2026-12-25T17:46:00.043488492Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node3:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node3:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "45b25acf-4a5b-47bf-bd7a-282087e0cd40",
+       "major": 259,
+       "minor": 3,
+       "totalspace": 93280468992,
+       "usedspace": 56289542144,
+       "availspace": 36990926848,
+       "metrics": {},
+       "used_inodes": 687953,
+       "free_inodes": 5447855,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 2
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 238846328,
+      "TotalAlloc": 278788896,
+      "Mallocs": 282780,
+      "Frees": 134416,
+      "HeapAlloc": 238846328
+     },
+     "go_max_procs": 8,
+     "num_cpu": 8,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.799015527Z",
+      "num_gc": 7,
+      "pause_total": 5788848,
+      "pause": [
+       4749111,
+       142966,
+       146808,
+       134585,
+       134865
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.514406038Z",
+       "2026-12-25T17:46:00.44014864Z",
+       "2026-12-25T17:46:00.236517602Z",
+       "2026-12-25T17:46:00.188277997Z",
+       "2026-12-25T17:46:00.184765577Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node4:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node4:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "102bb8ab-d306-4e36-87ee-eebdf92b6ac9",
+       "major": 259,
+       "minor": 4,
+       "totalspace": 361354698752,
+       "usedspace": 102352183296,
+       "availspace": 259002515456,
+       "metrics": {},
+       "used_inodes": 189295,
+       "free_inodes": 23493777,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 3
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 239544168,
+      "TotalAlloc": 281701352,
+      "Mallocs": 286549,
+      "Frees": 135357,
+      "HeapAlloc": 239544168
+     },
+     "go_max_procs": 16,
+     "num_cpu": 16,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.25923554Z",
+      "num_gc": 7,
+      "pause_total": 2415184,
+      "pause": [
+       1721470,
+       211041,
+       219047,
+       19448,
+       47543
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.471815859Z",
+       "2026-12-25T17:46:00.437522122Z",
+       "2026-12-25T17:46:00.295261619Z",
+       "2026-12-25T17:46:00.267121844Z",
+       "2026-12-25T17:46:00.265712663Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node5:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node5:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "297ba370-26d3-4c2a-ac75-96d80df8de0a",
+       "major": 259,
+       "minor": 3,
+       "totalspace": 93280468992,
+       "usedspace": 56289542144,
+       "availspace": 36990926848,
+       "metrics": {},
+       "used_inodes": 687953,
+       "free_inodes": 5447855,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 4
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 238618840,
+      "TotalAlloc": 279816616,
+      "Mallocs": 284590,
+      "Frees": 129735,
+      "HeapAlloc": 238618840
+     },
+     "go_max_procs": 8,
+     "num_cpu": 8,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.187299611Z",
+      "num_gc": 7,
+      "pause_total": 6970644,
+      "pause": [
+       5951998,
+       205615,
+       162313,
+       68794,
+       196815
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.714964519Z",
+       "2026-12-25T17:46:00.634195619Z",
+       "2026-12-25T17:46:00.44014864Z",
+       "2026-12-25T17:46:00.390717042Z",
+       "2026-12-25T17:46:00.388131913Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node6:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node6:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "d19e900b-1c4d-4d25-a65d-e9e177ac0021",
+       "major": 259,
+       "minor": 4,
+       "totalspace": 361354698752,
+       "usedspace": 102352183296,
+       "availspace": 259002515456,
+       "metrics": {},
+       "used_inodes": 189295,
+       "free_inodes": 23493777,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 5
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 239766208,
+      "TotalAlloc": 285653928,
+      "Mallocs": 287057,
+      "Frees": 140724,
+      "HeapAlloc": 239766208
+     },
+     "go_max_procs": 16,
+     "num_cpu": 16,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.981410438Z",
+      "num_gc": 7,
+      "pause_total": 1576325,
+      "pause": [
+       1292543,
+       39157,
+       38194,
+       13336,
+       45468
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.704023738Z",
+       "2026-12-25T17:46:00.668628291Z",
+       "2026-12-25T17:46:00.524985569Z",
+       "2026-12-25T17:46:00.496390936Z",
+       "2026-12-25T17:46:00.495246863Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node7:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node7:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "d0868d06-32c8-47b4-bc0a-fe7af32ea4a5",
+       "major": 259,
+       "minor": 3,
+       "totalspace": 93280468992,
+       "usedspace": 56289542144,
+       "availspace": 36990926848,
+       "metrics": {},
+       "used_inodes": 687953,
+       "free_inodes": 5447855,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 6
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 236632104,
+      "TotalAlloc": 281637760,
+      "Mallocs": 282785,
+      "Frees": 136064,
+      "HeapAlloc": 236632104
+     },
+     "go_max_procs": 8,
+     "num_cpu": 8,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.835297916Z",
+      "num_gc": 7,
+      "pause_total": 8757339,
+      "pause": [
+       7749729,
+       155258,
+       289425,
+       107836,
+       84719
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.924454526Z",
+       "2026-12-25T17:46:00.841307159Z",
+       "2026-12-25T17:46:00.661427194Z",
+       "2026-12-25T17:46:00.616275439Z",
+       "2026-12-25T17:46:00.611336568Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    },
+    {
+     "state": "online",
+     "endpoint": "mb-node1:9000",
+     "uptime": 4,
+     "version": "2026-12-21T00-09-29Z",
+     "commitID": "5202b624ab7ae8aea72f1eb8ec60040f5a176ab4",
+     "network": {
+      "mb-node1:9000": "online",
+      "mb-node2:9000": "online",
+      "mb-node3:9000": "online",
+      "mb-node4:9000": "online",
+      "mb-node5:9000": "online",
+      "mb-node6:9000": "online",
+      "mb-node7:9000": "online"
+     },
+     "drives": [
+      {
+       "endpoint": "http://mb-node1:9000/data1/minio-bench-data",
+       "path": "/data1/minio-bench-data",
+       "state": "ok",
+       "uuid": "325433ba-d186-4cd0-a9cc-5b48d58ced59",
+       "major": 259,
+       "minor": 3,
+       "totalspace": 93280468992,
+       "usedspace": 56289542144,
+       "availspace": 36990926848,
+       "metrics": {},
+       "used_inodes": 687953,
+       "free_inodes": 5447855,
+       "local": true,
+       "pool_index": 0,
+       "set_index": 0,
+       "disk_index": 0
+      }
+     ],
+     "poolNumber": 1,
+     "poolNumbers": [
+      1
+     ],
+     "mem_stats": {
+      "Alloc": 240085936,
+      "TotalAlloc": 280996560,
+      "Mallocs": 291918,
+      "Frees": 133865,
+      "HeapAlloc": 240085936
+     },
+     "go_max_procs": 8,
+     "num_cpu": 8,
+     "runtime_version": "go1.27.5",
+     "gc_stats": {
+      "last_gc": "2026-12-25T17:46:03.260580269Z",
+      "num_gc": 7,
+      "pause_total": 5278092,
+      "pause": [
+       4171588,
+       180611,
+       132560,
+       81994,
+       122433
+      ],
+      "pause_end": [
+       "2026-12-25T17:46:00.253291607Z",
+       "2026-12-25T17:46:00.172067896Z",
+       "2026-12-25T17:45:59.997614649Z",
+       "2026-12-25T17:45:59.958395057Z",
+       "2026-12-25T17:45:59.955366083Z"
+      ]
+     },
+     "minio_env_vars": {
+      "MINIO_ROOT_PASSWORD": "*** EXISTS, REDACTED ***",
+      "MINIO_ROOT_USER": "*** EXISTS, REDACTED ***",
+      "MINIO_STORAGE_CLASS_STANDARD": "EC:2"
+     },
+     "edition": "",
+     "is_leader": false,
+     "ilm_expiry_in_progress": false
+    }
+   ],
+   "pools": {
+    "0": {
+     "0": {
+      "id": 0,
+      "rawUsage": 532214718464,
+      "rawCapacity": 1457185972224,
+      "usage": 0,
+      "objectsCount": 0,
+      "versionsCount": 0,
+      "deleteMarkersCount": 0,
+      "healDisks": 0
+     }
+    }
+   }
+  }
+ },
+ "servers": [
+  "node1",
+  "node2",
+  "node3",
+  "node4",
+  "node5",
+  "node6",
+  "node7"
+ ],
+ "drives_per_server": 1
+}

@@ -1,0 +1,29 @@
+{
+ "done": {
+  "install": 7.2,
+  "hwinfo": 2.8,
+  "baseline": 1010.1,
+  "dataset": 1.2,
+  "smoke/e1/ec-4+2": 116.3,
+  "smoke/e1/repl-3": 117.1,
+  "smoke/e2/ec-4+2": 422.2,
+  "smoke/e4/ec-4+2": 105.5,
+  "smoke/healing/ec-4+2": 146.4,
+  "smoke/repeat/ec-4+2": 105.0,
+  "sampler_check/without_sampling": 115.2,
+  "sampler_check/with_sampling": 118.7,
+  "e1/round1/repl-3": 117.6,
+  "e1/round1/ec-4+2": 118.4,
+  "e2/ec-4+2/rep1": 422.8,
+  "e2/repl-3/rep1": 178.9,
+  "e4/repl-3/0.5MB/rep1": 103.2,
+  "e4/ec-4+2/5MB/rep1": 106.4,
+  "e4/repl-3/5MB/rep1": 104.2,
+  "e4/ec-4+2/0.5MB/rep1": 106.0,
+  "healing/ec-4+2/rep1": 149.2,
+  "repeat/ec-4+2/rep1": 108.0,
+  "summaries": 0.1
+ },
+ "failed": {},
+ "started": {}
+}

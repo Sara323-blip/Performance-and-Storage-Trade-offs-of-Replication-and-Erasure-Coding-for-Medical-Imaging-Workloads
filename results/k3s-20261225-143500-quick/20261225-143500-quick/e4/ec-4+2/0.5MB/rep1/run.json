@@ -1,0 +1,25 @@
+{
+ "config": "ec-4+2",
+ "servers": [
+  "node1",
+  "node2",
+  "node3"
+ ],
+ "drives_per_server": 2,
+ "urls": [
+  "http://mb-node1:9000",
+  "http://mb-node2:9000",
+  "http://mb-node3:9000"
+ ],
+ "started": "2026-12-25T15:32:05",
+ "sampling": true,
+ "ready_sec": 4.1,
+ "rep": 1,
+ "size": "0.5MB",
+ "dataset": "0.5MB-n20-s0",
+ "concurrency_order": [
+  1,
+  4
+ ],
+ "ended": "2026-12-25T15:32:31"
+}

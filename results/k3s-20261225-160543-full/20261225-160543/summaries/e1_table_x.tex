@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Configuration & Overhead (\%) & Read mean & Read p95 & Mixed read & Mixed write & Mixed ops & Reps \\
+\midrule
+EC 4+2 & 50.5 & 9.5 $\pm$ 0.1 & 11.5 $\pm$ 0.3 & 9.4 $\pm$ 0.1 & 24.7 $\pm$ 0.3 & 4216 & 5 \\
+EC 5+2 & 40.6 & 9.6 $\pm$ 0.0 & 11.7 $\pm$ 0.1 & 9.5 $\pm$ 0.0 & 19.4 $\pm$ 0.2 & 4713 & 5 \\
+EC 6+4 (10 drives) & 67.6 & 10.8 $\pm$ 0.1 & 14.5 $\pm$ 0.8 & 10.2 $\pm$ 0.0 & 19.6 $\pm$ 0.2 & 4532 & 5 \\
+EC 7+3 (10 drives) & 43.8 & 10.0 $\pm$ 0.0 & 13.3 $\pm$ 0.8 & 9.6 $\pm$ 0.0 & 19.2 $\pm$ 0.3 & 4708 & 5 \\
+EC 8+2 (10 drives) & 25.9 & 9.5 $\pm$ 0.2 & 12.8 $\pm$ 2.0 & 9.2 $\pm$ 0.0 & 18.9 $\pm$ 0.3 & 4841 & 5 \\
+Replication x3 (client-side) & 200.2 & 5.7 $\pm$ 0.5 & 8.9 $\pm$ 0.7 & 5.6 $\pm$ 0.1 & 26.4 $\pm$ 0.0 & 4965 & 5 \\
+\bottomrule
+\end{tabular}
