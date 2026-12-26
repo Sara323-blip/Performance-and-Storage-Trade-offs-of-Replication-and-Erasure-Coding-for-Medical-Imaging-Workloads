@@ -194,8 +194,15 @@ class K8sTransport:
     def can_netdrop(self, server):
         return self.run(server, "iptables -L INPUT -n > /dev/null", check=False, timeout=30).returncode == 0
 
+    def can_drop_caches(self, server):
+        """True in a privileged pod: there /proc/sys is writable."""
+        return self.run(server, "test -w /proc/sys/vm/drop_caches", check=False, timeout=30).returncode == 0
+
     def drop_caches(self, server):
-        raise NotSupported("the page cache of the node cannot be dropped from an unprivileged pod (k8s)")
+        # drop_caches is not namespaced: it drops the page cache of the whole node.
+        r = self.run(server, "sync && echo 3 > /proc/sys/vm/drop_caches", check=False, timeout=120)
+        if r.returncode != 0:
+            raise NotSupported("the page cache of the node cannot be dropped from an unprivileged pod (k8s)")
 
     def netdrop(self, server, port, on):
         """Block (on=True) or unblock all incoming TCP traffic to the MinIO port of the pod."""

@@ -116,7 +116,7 @@ class Campaign:
         if os.path.exists(self.state_path):
             with open(self.state_path) as f:
                 self.state = json.load(f)
-        self.caps = {"sudo": False, "netdrop": False}
+        self.caps = {"sudo": False, "netdrop": False, "drop_caches": False}
         self.skipped_configs = {}
 
     # -- logging and state ---------------------------------------------------------------------
@@ -557,7 +557,7 @@ class Campaign:
         if self.t.kind == "ssh" and sys.platform != "linux":
             warnings.append("client: not Linux; client resources will not be sampled")
         sudo_all = True
-        netdrop_all = True
+        netdrop_all = drop_all = True
         for s in self.hosts.servers:
             r = {}
             try:
@@ -618,13 +618,19 @@ class Campaign:
                 if not ok:
                     problems.append(f"{s.name}: iptables does not work in pod {r['pod']} (NET_ADMIN capability "
                                     "missing? see k8s/manifests.yaml)")
+                ok = self.t.can_drop_caches(s)
+                r["drop_caches"] = ok
+                drop_all &= ok
                 for tool in ("iperf3", "fio"):
                     if not self.t.run(s, f"command -v {tool}", check=False).stdout.strip():
                         warnings.append(f"{s.name}: `{tool}` is not in the server image")
             rep["servers"][s.name] = r
         if self.t.kind == "k8s":
             self.caps["netdrop"] = netdrop_all
-            warnings.append("k8s: the page cache cannot be dropped from a pod; cold reads are skipped")
+            self.caps["drop_caches"] = drop_all
+            if not drop_all:
+                warnings.append("k8s: the server pods are not privileged; the page cache cannot be dropped and "
+                                "cold reads are skipped (see k8s/make_manifests.py --privileged)")
         if self.t.kind == "ssh":
             self.caps["sudo"] = sudo_all
             if not sudo_all:

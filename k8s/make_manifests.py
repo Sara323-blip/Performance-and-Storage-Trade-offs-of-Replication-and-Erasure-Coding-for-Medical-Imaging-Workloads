@@ -1,6 +1,6 @@
 """Write the Kubernetes manifests of the k3s run to stdout.
 
-  python3 k8s/make_manifests.py --tag TAG > k8s/out/manifests.yaml
+  python3 k8s/make_manifests.py --tag TAG [--privileged] > k8s/out/manifests.yaml
 
 Objects (namespace minio-bench):
   - mb-node1..7    one Deployment per server (replicas 1, Recreate), pinned to a node; the pod runs `sleep infinity`
@@ -8,6 +8,8 @@ Objects (namespace minio-bench):
   - mb-node1..7    one headless Service per server (publishNotReadyAddresses), the address MinIO peers use.
   - mb-client      the client pod (benchmark code, kubectl), with a ServiceAccount that may exec into pods.
 Servers alternate between the nodes (odd: t495, even: beelink); the client runs on beelink.
+With --privileged the server pods run privileged, so the benchmark can drop the page cache of the node
+(cold reads). The drop clears the page cache of the whole node, for all its pods.
 Only requests are set, no limits: CPU limits cause CFS throttling, which changes the latencies.
 """
 import argparse
@@ -31,7 +33,7 @@ def doc(obj):
     return json.dumps(obj, indent=1)
 
 
-def objects(tag):
+def objects(tag, privileged=False):
     out = [{"apiVersion": "v1", "kind": "Namespace", "metadata": {"name": NS}}]
     for i in range(1, SERVERS + 1):
         name, node = f"mb-node{i}", server_node(i)
@@ -54,7 +56,8 @@ def objects(tag):
                         "containers": [{
                             "name": "server", "image": f"localhost/minio-bench-server:{tag}",
                             "imagePullPolicy": "Never", "command": ["sleep", "infinity"],
-                            "securityContext": {"capabilities": {"add": ["NET_ADMIN"]}},
+                            "securityContext": ({"privileged": True} if privileged
+                                                else {"capabilities": {"add": ["NET_ADMIN"]}}),
                             "resources": {"requests": {"cpu": "500m", "memory": "1Gi"}},
                             "volumeMounts": [{"name": "disk1", "mountPath": "/data1"},
                                              {"name": "disk2", "mountPath": "/data2"},
@@ -108,8 +111,10 @@ def objects(tag):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True, help="image tag (git short SHA of the build)")
+    ap.add_argument("--privileged", action="store_true",
+                    help="privileged server pods: needed to drop the page cache for the cold reads")
     a = ap.parse_args()
-    print("\n---\n".join(doc(o) for o in objects(a.tag)))
+    print("\n---\n".join(doc(o) for o in objects(a.tag, a.privileged)))
 
 
 if __name__ == "__main__":

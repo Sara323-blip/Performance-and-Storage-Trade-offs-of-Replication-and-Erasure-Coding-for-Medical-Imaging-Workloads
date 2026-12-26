@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build the server and client images with podman, copy them to the k3s nodes, and write the manifests.
 #
-#   k8s/build_and_import.sh            tag = git short SHA of HEAD (commit first, so the run records the commit)
+#   k8s/build_and_import.sh               tag = git short SHA of HEAD (commit first, so the run records the commit)
+#   k8s/build_and_import.sh --privileged  privileged server pods, for the cold reads (drops the node page cache)
 #
 # Then run, on every node (needs root):  sudo k3s ctr images import ~/minio-bench-images-<tag>.tar
 # Result: k8s/out/manifests.yaml for `kubectl apply -f`.
@@ -20,7 +21,7 @@ podman save --format docker-archive -m -o "$TAR" "localhost/minio-bench-server:$
 for n in "${NODES[@]}"; do
   scp -q "$TAR" "$n:minio-bench-images-$TAG.tar"
 done
-python3 k8s/make_manifests.py --tag "$TAG" > k8s/out/manifests.yaml
+python3 k8s/make_manifests.py --tag "$TAG" "$@" > k8s/out/manifests.yaml
 echo "images copied. Run on each node (t495 and beelink):"
 echo "  sudo k3s ctr images import ~/minio-bench-images-$TAG.tar"
 echo "then: kubectl apply -f k8s/out/manifests.yaml"

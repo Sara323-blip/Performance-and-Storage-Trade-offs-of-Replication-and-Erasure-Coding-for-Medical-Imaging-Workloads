@@ -71,12 +71,13 @@ class K8sTransportTest(unittest.TestCase):
         self.t = remote.make_transport(self.h)
         self.s = self.h.servers[0]
         self.calls = []
+        self.rc = 0
 
         def fake(cmd, timeout, check, what):
             self.calls.append(cmd)
             if cmd[3:5] == ["get", "pods"]:
                 return Done("mb-node1-abc\n")
-            return Done("ok")
+            return Done("ok", self.rc)
         p = mock.patch.object(remote, "_run", side_effect=fake)
         p.start()
         self.addCleanup(p.stop)
@@ -114,9 +115,16 @@ class K8sTransportTest(unittest.TestCase):
         self.assertNotIn("sudo", " ".join(cmds))
 
     def test_drop_caches_not_supported(self):
+        self.rc = 1
         with self.assertRaises(remote.NotSupported):
             self.t.drop_caches(self.s)
         self.assertFalse(self.t.can_sudo(self.s))
+
+    def test_drop_caches_privileged(self):
+        self.t.drop_caches(self.s)
+        cmds = [c[-1] for c in self.calls if c[3] == "exec"]
+        self.assertEqual(cmds[0], "sync && echo 3 > /proc/sys/vm/drop_caches")
+        self.assertNotIn("sudo", cmds[0])
 
 
 if __name__ == "__main__":

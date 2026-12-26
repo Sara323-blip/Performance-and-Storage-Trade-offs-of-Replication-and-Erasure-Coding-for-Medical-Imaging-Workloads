@@ -155,7 +155,7 @@ is a pod, and the client is a pod. The client reaches the server pods with `kube
 |---|---|
 | Server pods | 7 Deployments `mb-node1`..`mb-node7` in namespace `minio-bench`. They alternate between the nodes, so every configuration uses more than one node. |
 | Drives | 2 hostPath folders per server pod, mounted at `/data1` and `/data2` |
-| Privileges | `NET_ADMIN` only. The network failure test runs. The cold reads are skipped, because a pod cannot drop the page cache of the node. |
+| Privileges | `NET_ADMIN` only (default). The network failure test runs. The cold reads are skipped, because an unprivileged pod cannot drop the page cache of the node. With `k8s/build_and_import.sh --privileged`, the server pods are privileged and the cold reads run. Each drop clears the page cache of the whole node, for all its pods. |
 | Client pod | `mb-client`. It runs `kubectl`, the benchmark code and `mc`. Results go to a hostPath folder (`/results` in the pod). |
 
 Steps:
